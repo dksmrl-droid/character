@@ -1301,7 +1301,7 @@ function addDmgText(x, y, text, color, size, isCritTag) {
   if (dmgTexts.length > 25) dmgTexts.shift();
   dmgTexts.push({ x: x, y: y, vy: isCritTag ? -2.6 : -2.1, text: String(text), color: color || '#fffa65', size: size || 24, life: 42, maxLife: 42 });
 }
-
+function addFx(obj) { fxList.push(obj); }
 // ==================== 데미지 처리 (💥 CRITICAL! 전용 표시 + 자동 드롭) ====================
 function damageMobOrBoss(target, rawDmg, isCrit, knockDir) {
   const finalDmg = Math.max(1, Math.round(rawDmg * (0.93 + Math.random() * 0.14)));
