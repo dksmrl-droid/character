@@ -425,6 +425,7 @@
       <button class="p-top-btn btn-skill-ui" onclick="openSkillModal()">🌟 스킬<span id="p-sp-dot" class="sp-dot">1</span></button>
       <button class="p-top-btn btn-up-ui" onclick="openEnhanceModal()">📜 강화</button>
       <button class="p-top-btn btn-shop-ui" onclick="openShopModal()">🛒 상점</button>
+      <button class="p-top-btn" style="background:#57606f;" onclick="toggleFullScreen()">⛶ 전체화면</button>
     </div>
   </div>
 
@@ -1297,9 +1298,9 @@ function spawnOneMob(mapObj) {
 }
 
 function addDmgText(x, y, text, color, size, isCritTag) {
-  dmgTexts.push({ x: x, y: y, vy: isCritTag ? -2.6 : -2.1, text: String(text), color: color || '#fffa65', size: size || 24, life: 48, maxLife: 48 });
+  if (dmgTexts.length > 25) dmgTexts.shift();
+  dmgTexts.push({ x: x, y: y, vy: isCritTag ? -2.6 : -2.1, text: String(text), color: color || '#fffa65', size: size || 24, life: 42, maxLife: 42 });
 }
-function addFx(obj) { fxList.push(obj); }
 
 // ==================== 데미지 처리 (💥 CRITICAL! 전용 표시 + 자동 드롭) ====================
 function damageMobOrBoss(target, rawDmg, isCrit, knockDir) {
@@ -1891,7 +1892,7 @@ function drawMonster(mb) {
   const cx = mb.x + mb.w / 2, cy = mb.y + mb.h / 2 + bob;
   const dir = mb.vx >= 0 ? 1 : -1;
   ctx.save(); ctx.translate(cx, cy);
-  if (mb.hitFlash > 0) ctx.filter = 'brightness(2.2)';
+  if (mb.hitFlash > 0) ctx.globalAlpha = 0.65;
   ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(0, mb.h / 2 - bob + 2, mb.w * 0.42, 5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.scale(dir, 1);
 
@@ -1964,7 +1965,6 @@ function drawZakumBoss() {
   const floatY = Math.sin(gameClock * 1.4) * 7;
   ctx.save();
   ctx.translate(0, floatY);
-  if (zakum.hitFlash > 0) ctx.filter = 'brightness(1.85)';
 
   // 1) 등 뒤 붉은 혼돈 마법진 오라
   const aura = ctx.createRadialGradient(cx, cy, 30, cx, cy, 225);
@@ -2040,6 +2040,10 @@ function drawZakumBoss() {
   for (let t = 0; t < 5; t++) {
     ctx.beginPath(); ctx.moveTo(cx - 50 + t * 24, zakum.y + 166); ctx.lineTo(cx - 42 + t * 24, zakum.y + 186); ctx.lineTo(cx - 34 + t * 24, zakum.y + 166); ctx.fill();
     ctx.beginPath(); ctx.moveTo(cx - 50 + t * 24, zakum.y + 210); ctx.lineTo(cx - 42 + t * 24, zakum.y + 192); ctx.lineTo(cx - 34 + t * 24, zakum.y + 210); ctx.fill();
+  }
+if (zakum.hitFlash > 0) {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.fillRect(cx - 96, zakum.y, 192, zakum.h - 24);
   }
   ctx.restore();
 }
@@ -2798,10 +2802,8 @@ function reportBossDamageToServer(dmg) {
       if (curHp === null || curHp === undefined) return curHp;
       return Math.max(0, curHp - chunk);
     });
-    syncPlayerToFirebase();
-  }, 160);
+  }, 600);
 }
-
 // ==================== 2) 순차 해금 스킬 트리 & 최종 궁극기 2종 택1 ====================
 function openSkillModal() {
   if (player.isGhost) return;
@@ -3197,6 +3199,16 @@ function handle4ChoiceAnswer(choiceIdx, ansIdx, btnEl) {
       }
     }
   }, 750);
+}
+function toggleFullScreen() {
+  const el = document.documentElement;
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
 }
 </script>
 </body>
