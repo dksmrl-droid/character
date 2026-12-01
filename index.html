@@ -137,12 +137,9 @@
     display: inline-block; padding: 1.5px 7px; border-radius: 7px;
     font-family: 'Nanum Gothic', sans-serif; font-size: 11.5px; font-weight: 800; color: #fff;
   }
-  .st-burn { background: #e84118; }
-  .st-chill { background: #0097e6; }
-  .st-shock { background: #e1b12c; color: #1e272e; }
-  .st-crush { background: #8c7ae6; }
   .st-shield { background: #00a8ff; }
   .st-revive { background: #20bf6b; }
+  .st-def { background: #57606f; }
 
   .customizing-tag { background: #a55eea; color: #fffa65; font-size: 11.5px; padding: 2px 6px; border-radius: 8px; margin-left: 3px; font-family: 'Nanum Gothic', sans-serif; font-weight: 800; }
   .shop-queue-tag { background: #00d2d3; color: #1e272e; font-size: 11.5px; padding: 2px 6px; border-radius: 8px; margin-left: 3px; font-family: 'Nanum Gothic', sans-serif; font-weight: 800; }
@@ -234,7 +231,11 @@
   }
   .s8-badges {
     font-family: 'Nanum Gothic', sans-serif; font-size: 12.5px; font-weight: 800; color: #fffa65;
-    text-align: center; background: rgba(10,15,25,0.85); border-radius: 10px; padding: 4px 7px; z-index: 2;
+    text-align: center; background: rgba(10,15,25,0.88); border-radius: 10px; padding: 5px 7px; z-index: 2;
+    line-height: 1.35;
+  }
+  .s8-new-highlight {
+    display: inline-block; background: #00d2d3; color: #0c131d; padding: 1px 6px; border-radius: 6px; margin-top: 2px;
   }
   .s8-hidden-banner {
     display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -325,9 +326,12 @@
   .p-awaken-btn { padding: 11px; font-size: 16px; color: #1e272e; background: linear-gradient(135deg, #ffd32a, #ff9f1a); border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 3px 0 #b35900; }
   .p-awaken-btn:disabled { background: #636e72; color: #ddd; box-shadow: none; cursor: not-allowed; opacity: 0.65; }
 
-  .p-inv-box { background: rgba(255,255,255,0.08); border: 3px solid #70a1ff; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-  .p-inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .p-inv-slot { background: rgba(12, 19, 29, 0.72); border: 2px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 8px 10px; font-family: 'Nanum Gothic', sans-serif; font-size: 13px; font-weight: 800; color: #f1f2f6; }
+  .p-myinfo-box { background: rgba(255,255,255,0.09); border: 3px solid #70a1ff; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+  .p-myinfo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .p-myinfo-card {
+    background: rgba(12, 19, 29, 0.82); border: 2px solid rgba(255,255,255,0.22);
+    border-radius: 12px; padding: 9px 11px; font-family: 'Nanum Gothic', sans-serif; font-size: 13.5px; font-weight: 800; color: #f1f2f6; line-height: 1.4;
+  }
 
   .p-shop-open-btn { width: 100%; background: linear-gradient(135deg, #0984e3, #3742fa); color: white; border: 2.5px solid #fff; border-radius: 15px; padding: 11px; font-size: 18px; cursor: pointer; box-shadow: 0 4px 0 #1e3799; }
   .p-card { background: white; color: #2f3542; border-radius: 22px; padding: 16px; text-align: center; border: 5px solid #ffeaa7; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
@@ -399,7 +403,7 @@
 <div id="role-select-screen">
   <div class="role-card-wrap">
     <h2 class="role-title">⚔️ 우리 반 3D 히어로 배틀 🐾</h2>
-    <div class="role-sub">4인 개인전 / 8인 팀전 선택 · 기초체력 150 · 4속성 12무기 · 10종 개성 펫 & 각성 · 8종 4인 호환 미니게임</div>
+    <div class="role-sub">4인 개인전 / 8인 팀전 선택 · 용 브레스 & 10종 동물별 공격 모션 · 예상 피해 계산 · 내 정보창</div>
 
     <div class="fb-config-box">
       <div style="font-size:13px; color:#1e3799; font-family:'Nanum Gothic',sans-serif; font-weight:800;">🔗 실시간 서버 연결</div>
@@ -426,7 +430,7 @@
       </div>
     </div>
 
-    <button class="role-btn-big btn-enter-practice" onclick="enterPracticeMode()">🧪 연습방 (4인/8인 전체 기능 테스트)</button>
+    <button class="role-btn-big btn-enter-practice" onclick="enterPracticeMode()">🧪 연습방 (용 브레스 · 동물별 공격 · 4인/8인 테스트)</button>
   </div>
 </div>
 
@@ -467,7 +471,7 @@
     </div>
   </div>
   <div class="setup-grid" id="setup-teams-container"></div>
-  <button id="start-game-main-btn" class="start-btn" onclick="startGame()">🚀 8인 3D 히어로 배틀 시작! (기초 HP 150)</button>
+  <button id="start-game-main-btn" class="start-btn" onclick="startGame()">🚀 8인 3D 히어로 배틀 시작! (기초 체력 150)</button>
 </div>
 
 <!-- ==================== 2. Host 메인 전장 HUD ==================== -->
@@ -475,11 +479,12 @@
   <div id="teams-hud-layer"></div>
 
   <div id="practice-pet-panel">
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;">
-      <span id="prac-pet-info" style="font-size:15.5px; color:#fffa65;">🐾 1번 펫: 없음</span>
-      <span id="prac-syn-info" style="font-family:'Nanum Gothic',sans-serif; font-size:13px; font-weight:800; color:#81ecec;">동일무기: 비활성</span>
-      <button id="prac-feed-btn" class="prac-btn" style="background:#2ed573;" onclick="practiceFeedPet()">🍖 먹이 (+10HP)</button>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center;">
+      <span id="prac-pet-info" style="font-size:15px; color:#fffa65;">🐾 1번 펫: 없음</span>
+      <button class="prac-btn" style="background:#0097e6;" onclick="practiceCyclePet()">🐾 펫 교체(10종)</button>
+      <button id="prac-feed-btn" class="prac-btn" style="background:#2ed573;" onclick="practiceFeedPet()">🍖 먹이 (+10체력)</button>
       <button id="prac-awaken-btn" class="prac-btn" style="background:#ff9f1a; color:#1e272e;" onclick="practiceRollAwaken()">🔮 각성 (40G)</button>
+      <button class="prac-btn" style="background:#f1c40f; color:#1e272e;" onclick="practiceForceTitan()">🌟 거대 타이탄</button>
       <button class="prac-btn" style="background:#e67e22;" onclick="practiceToggleSameWeapon()">⚔️ 같은무기 토글</button>
     </div>
   </div>
@@ -499,12 +504,12 @@
 
   <div id="practice-dock">
     <div class="prac-row">
-      <button class="prac-btn" style="background:#00a8ff;" onclick="practiceSwitchCountMode()">👥 4인/8인 전환</button>
+      <button class="prac-btn" style="background:#00a8ff;" onclick="practiceSwitchCountMode()">👥 4인/8인</button>
       <button class="prac-btn" style="background:#ff9f1a;" onclick="practiceRollDice(false)">🎲 주사위</button>
-      <button class="prac-btn" style="background:#feca57; color:#1e272e;" onclick="practiceRollDice(true)">✨ 황금 주사위</button>
-      <button class="prac-btn" style="background:#ff4757;" onclick="practiceTestAttack()">⚔️ 공격+펫</button>
+      <button class="prac-btn" style="background:#feca57; color:#1e272e;" onclick="practiceRollDice(true)">✨ 황금주사위</button>
+      <button class="prac-btn" style="background:#ff4757;" onclick="practiceTestAttack()">⚔️ 공격+펫모션</button>
       <button class="prac-btn" style="background:#00a8ff;" onclick="practiceOpenShop()">🛒 상점</button>
-      <button class="prac-btn" style="background:#2ed573;" onclick="practiceRunSettlementAndShowcase()">🎬 결산·쇼케이스</button>
+      <button class="prac-btn" style="background:#2ed573;" onclick="practiceRunSettlementAndShowcase()">🎬 스킬후 쇼케이스</button>
       <button class="prac-btn" style="background:#e84393;" onclick="practiceTriggerHiddenFinale()">👑 히든</button>
       <button class="prac-btn" style="background:#6c5ce7;" onclick="practiceOpenSpeedShort()">⌨️ 단답형</button>
       <button class="prac-btn" style="background:#00b894;" onclick="practiceOpenSpotDiff()">🔍 다른그림</button>
@@ -539,7 +544,7 @@
 <div id="split8-showcase-overlay">
   <div class="s8-top-bar">
     <div class="s8-title" id="s8-main-title">🌟 다음 라운드 준비 · 3D 쇼케이스</div>
-    <div id="s8-guide-sub" style="font-family:'Nanum Gothic',sans-serif; font-size:14.5px; font-weight:800; color:#dfe6e9;">내 캐릭터 칸을 확인하세요!</div>
+    <div id="s8-guide-sub" style="font-family:'Nanum Gothic',sans-serif; font-size:14.5px; font-weight:800; color:#dfe6e9;">새로 산 아이템과 내 캐릭터를 확인하세요!</div>
     <button class="s8-next-btn" onclick="closeSplit8AndNextRound()">다음 라운드로 ▶</button>
   </div>
   <div id="s8-grid" class="s8-grid"></div>
@@ -635,7 +640,7 @@
       <button class="fb-save-btn" onclick="playSFX('dice_bounce')">🎲 주사위</button>
       <button class="fb-save-btn" onclick="playSFX('correct')">⭕ 정답</button>
       <button class="fb-save-btn" onclick="playSFX('attack')">⚔️ 공격</button>
-      <button class="fb-save-btn" onclick="playSFX('critical')">⚡ 치명타</button>
+      <button class="fb-save-btn" onclick="playSFX('critical')">⚡ 강한 공격</button>
       <button class="fb-save-btn" onclick="playSFX('lightning')">🌩️ 벼락</button>
       <button class="fb-save-btn" onclick="playSFX('win')">🏆 승리</button>
     </div>
@@ -687,8 +692,8 @@
         <div class="p-stats-row">
           <span id="p-my-hp">❤️ 150/150</span>
           <span id="p-my-atk" style="color:#ff6b81;">⚔️ 12</span>
+          <span id="p-my-def" style="color:#70a1ff;">🛡️ 0</span>
           <span id="p-my-gold" style="color:#fffa65;">💰 20G</span>
-          <span id="p-my-revive" style="color:#55efc4;">🕊️ 부활 0/2</span>
           <span id="p-my-elem" style="color:#81ecec;">🪨 대지</span>
         </div>
       </div>
@@ -698,7 +703,7 @@
       <div class="p-nav-tabs">
         <button id="p-nav-battle" class="p-nav-btn active-nav" onclick="switchPlayerSubTab('battle')">⚔️ 진행/상점</button>
         <button id="p-nav-pet" class="p-nav-btn" onclick="switchPlayerSubTab('pet')">🐾 펫 탭</button>
-        <button id="p-nav-inv" class="p-nav-btn" onclick="switchPlayerSubTab('inv')">🎒 인벤토리</button>
+        <button id="p-nav-info" class="p-nav-btn" onclick="switchPlayerSubTab('info')">📋 내 정보</button>
       </div>
 
       <div id="p-subtab-battle" style="display:flex; flex-direction:column; gap:10px;">
@@ -719,10 +724,10 @@
         <div id="p-ult-panel" class="p-card" style="display:none; border-color:#8854d0;">
           <h2 id="p-ult-title" style="margin:0 0 6px; font-size:23px; color:#5f27cd;">🌟 내 차례!</h2>
           <div id="p-ult-grid" class="p-ult-grid">
-            <button class="p-ult-btn" onclick="playerSendUltimate('double_dice')">🎲 주사위 ×2배<br><small>이번 턴 능력치 2배</small></button>
+            <button class="p-ult-btn" onclick="playerSendUltimate('double_dice')">🎲 주사위 ×2배<br><small>이번 턴 점수 2배</small></button>
             <button class="p-ult-btn" onclick="playerSendUltimate('heal_40')">💖 긴급 회복<br><small>내 체력 +60</small></button>
-            <button class="p-ult-btn" onclick="playerSendUltimate('sure_crit')">⚡ 확정 치명타<br><small>이번 공격 1.6배</small></button>
-            <button class="p-ult-btn" onclick="playerSendUltimate('meteor_all')">☄️ 전체 낙뢰<br><small>상대 전체 -24</small></button>
+            <button class="p-ult-btn" onclick="playerSendUltimate('sure_crit')">⚡ 강한 공격 확정<br><small>이번 공격 1.45배</small></button>
+            <button class="p-ult-btn" onclick="playerSendUltimate('meteor_all')">☄️ 전체 번개<br><small>상대 전체 -24</small></button>
           </div>
           <button id="p-start-quiz-btn" class="p-skip-ult-btn" onclick="playerSkipUltimate()">🎲 문제 풀기 시작</button>
         </div>
@@ -777,7 +782,7 @@
               <div style="font-size:11px; color:#555; font-family:'Nanum Gothic',sans-serif;">1당 +15G</div>
             </div>
           </div>
-          <div style="font-size:16.5px; color:#c0392b; margin:6px 0;">🎯 공격할 상대 선택</div>
+          <div style="font-size:16.5px; color:#c0392b; margin:6px 0;">🎯 공격할 상대 선택 (예상 실제 피해 확인)</div>
           <div id="p-target-grid" class="p-target-grid"></div>
           <button id="p-exec-btn" class="p-exec-btn" onclick="playerSubmitTurn()">⚔️ 능력치 적용 후 공격!</button>
         </div>
@@ -790,6 +795,7 @@
         </div>
       </div>
 
+      <!-- 전용 🐾 펫 탭 -->
       <div id="p-subtab-pet" style="display:none; flex-direction:column; gap:10px;">
         <div id="p-pet-care-box" class="p-pet-care-box">
           <div class="p-pet-care-top">
@@ -799,16 +805,17 @@
           <div id="p-pet-care-detail" style="font-family:'Nanum Gothic',sans-serif; font-size:13px; font-weight:800; color:#dfe6e9;">상점에서 펫을 예약하면 쇼케이스에 등장합니다.</div>
           <div class="p-pet-hp-bar-bg"><div id="p-pet-care-hp-fill" class="p-pet-hp-bar-fill" style="width:0%;"></div></div>
           <div class="p-pet-care-btns">
-            <button id="p-feed-pet-btn" class="p-feed-btn" onclick="playerFeedPet()" disabled>🍖 먹이 (+10HP)</button>
+            <button id="p-feed-pet-btn" class="p-feed-btn" onclick="playerFeedPet()" disabled>🍖 먹이 (+10체력)</button>
             <button id="p-awaken-pet-btn" class="p-awaken-btn" onclick="playerRollPetAwakening()" disabled>🔮 각성 (40G)</button>
           </div>
         </div>
       </div>
 
-      <div id="p-subtab-inv" style="display:none; flex-direction:column; gap:10px;">
-        <div id="p-inv-box" class="p-inv-box">
-          <div style="font-size:18px; color:#81ecec;">🎒 내 인벤토리</div>
-          <div id="p-inv-grid" class="p-inv-grid"></div>
+      <!-- 전용 📋 내 정보 탭 (공격력·방어력·체력·무기속성·보유아이템 한눈에 확인) -->
+      <div id="p-subtab-info" style="display:none; flex-direction:column; gap:10px;">
+        <div id="p-myinfo-box" class="p-myinfo-box">
+          <div style="font-size:19px; color:#fffa65;">📋 내 캐릭터 종합 정보</div>
+          <div id="p-myinfo-grid" class="p-myinfo-grid"></div>
         </div>
       </div>
     </div>
@@ -831,9 +838,9 @@
     <div id="p-shop-list" class="p-shop-list"></div>
   </div>
 </div>
-<!-- ==================== [히어로 배틀 6인 완전체 1부 끝! 바로 아래 줄에 2부 코드를 이어 붙여넣으세요] ==================== -->
+<!-- ==================== [히어로 배틀 6부작 중 1부 끝! 바로 아래 줄에 2부 코드를 이어 붙여넣으세요] ==================== -->
 <script>
-// ==================== 2부 스크립트: 문제은행 · 4속성 상성 · 4인/8인 규칙 · 상점/펫/각성 데이터 · Firebase & 태블릿 UI ====================
+// ==================== 2부 스크립트: 쉬운 용어 상점 · 예상 피해 계산 · 멈춤 없는 주사위 게이지 · 내 정보창 · Firebase & 태블릿 UI ====================
 const defaultQuizList = [
   ["대한민국의 수도는 어디일까요?", "서울"],
   ["우리나라에서 가장 큰 섬은 어디일까요?", "제주도"],
@@ -851,7 +858,7 @@ let speedShortQuizBank = [];
 
 function loadQuizBank() {
   try {
-    const saved = localStorage.getItem('hero_battle_v7_quiz') || localStorage.getItem('hero_battle_v6_quiz');
+    const saved = localStorage.getItem('hero_battle_v9_quiz') || localStorage.getItem('hero_battle_v7_quiz');
     if (saved) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length > 0) unifiedQuizBank = parsed;
@@ -864,7 +871,7 @@ function loadQuizBank() {
   }
 
   try {
-    const savedSp = localStorage.getItem('hero_battle_v7_speed_short') || localStorage.getItem('hero_battle_v6_speed_short');
+    const savedSp = localStorage.getItem('hero_battle_v9_speed_short') || localStorage.getItem('hero_battle_v7_speed_short');
     if (savedSp) {
       const parsedSp = JSON.parse(savedSp);
       if (Array.isArray(parsedSp) && parsedSp.length > 0) speedShortQuizBank = parsedSp;
@@ -880,8 +887,8 @@ function loadQuizBank() {
 
 function saveQuizBank() {
   try {
-    localStorage.setItem('hero_battle_v7_quiz', JSON.stringify(unifiedQuizBank));
-    localStorage.setItem('hero_battle_v7_speed_short', JSON.stringify(speedShortQuizBank));
+    localStorage.setItem('hero_battle_v9_quiz', JSON.stringify(unifiedQuizBank));
+    localStorage.setItem('hero_battle_v9_speed_short', JSON.stringify(speedShortQuizBank));
   } catch (e) {}
   updateTotalQuizCount();
 }
@@ -896,7 +903,7 @@ function updateTotalQuizCount() {
 }
 loadQuizBank();
 
-// ==================== 4인/8인 모드 판별 & 무기 4속성 순환 상성 & 동일 무기 시너지 ====================
+// ==================== 4인/8인 모드 판별 & 무기 4속성 상성 ====================
 function isTeamBattleMode(modeOverride) {
   const m = modeOverride || (latestRoomState && latestRoomState.playerCountMode) || (typeof playerCountMode !== 'undefined' ? playerCountMode : 8);
   return Number(m) === 8;
@@ -916,13 +923,9 @@ const ELEM_META = {
 };
 const ALL_ELEM_KEYS = ['fire', 'earth', 'bolt', 'water'];
 
-function getElemMeta(elemId) {
-  return ELEM_META[elemId] || ELEM_META.earth;
-}
-
+function getElemMeta(elemId) { return ELEM_META[elemId] || ELEM_META.earth; }
 function getElementMultiplier(atkElem, defElem) {
-  const a = getElemMeta(atkElem);
-  const d = getElemMeta(defElem);
+  const a = getElemMeta(atkElem), d = getElemMeta(defElem);
   if (a.beats === d.id) return 1.20;
   if (a.weakTo === d.id) return 0.80;
   return 1.0;
@@ -948,21 +951,84 @@ function getHeroAttackElements(h) {
 
 function pickBestElementForTarget(attackerHero, targetHero) {
   const elems = getHeroAttackElements(attackerHero);
-  const tElems = getHeroAttackElements(targetHero);
-  const defMain = tElems[0] || 'earth';
-  let bestElem = elems[0];
-  let bestMult = getElementMultiplier(bestElem, defMain);
+  const defMain = getHeroAttackElements(targetHero)[0] || 'earth';
+  let bestElem = elems[0], bestMult = getElementMultiplier(bestElem, defMain);
   for (let i = 1; i < elems.length; i++) {
     const m = getElementMultiplier(elems[i], defMain);
-    if (m > bestMult) {
-      bestMult = m;
-      bestElem = elems[i];
-    }
+    if (m > bestMult) { bestMult = m; bestElem = elems[i]; }
   }
   return { elem: bestElem, mult: bestMult };
 }
 
-// ==================== 부활 횟수(4인: 자가 1회 / 8인: 자가 1회 + 팀원 1회 = 총 2회) & 상태이상 헬퍼 ====================
+function getHeroDefenseSummary(h) {
+  let fixedDef = 0, pctDef = 0, dodgeChance = 0, goldTurn = 0, hasHorns = false;
+  (h && h.accIds ? h.accIds : []).forEach(function(aid) {
+    const a = getShopItemById(aid);
+    if (a) {
+      fixedDef += (a.def || 0);
+      pctDef += (a.pctDef || 0);
+      dodgeChance += (a.dodge || 0);
+      goldTurn += (a.goldTurn || 0);
+      if (a.id === 'a_horns') hasHorns = true;
+    }
+  });
+  pctDef = Math.min(0.65, pctDef);
+  dodgeChance = Math.min(0.60, dodgeChance);
+  return { fixedDef: fixedDef, pctDef: pctDef, dodgeChance: dodgeChance, goldTurn: goldTurn, hasHorns: hasHorns };
+}
+
+// ==================== 적 방어력 + 무기 상성 + 펫까지 반영한 실제 예상 피해 계산 ====================
+function computeExpectedAttackBreakdown(attacker, target, extraAtkStat, heroesList) {
+  const wp = attacker && attacker.weaponId ? getWeaponDataById(attacker.weaponId) : null;
+  const bestElem = pickBestElementForTarget(attacker, target);
+  const em = getElemMeta(bestElem.elem);
+  const elemMult = bestElem.mult;
+  const sameSyn = hasSameWeaponSynergy(attacker, heroesList || []);
+  const synMult = sameSyn ? 1.15 : 1.0;
+
+  const defInfo = getHeroDefenseSummary(target);
+  const effectiveAtk = Math.max(1, (attacker.atk || 12) + (extraAtkStat || 0) * 3);
+  const critMult = defInfo.hasHorns ? 1.75 : 1.45;
+
+  const rawNormal = effectiveAtk * elemMult * synMult;
+  const afterPctNormal = rawNormal * (1 - defInfo.pctDef);
+  let heroNormalDmg = Math.max(3, Math.round(afterPctNormal) - defInfo.fixedDef);
+
+  const rawCrit = effectiveAtk * critMult * elemMult * synMult;
+  const afterPctCrit = rawCrit * (1 - defInfo.pctDef);
+  let heroCritDmg = Math.max(3, Math.round(afterPctCrit) - defInfo.fixedDef);
+
+  if (target && target.petAwakening && target.petAwakening.id === 'aw_guard' && (target.petHp || 0) > 0) {
+    heroNormalDmg = Math.max(2, Math.round(heroNormalDmg * 0.65));
+    heroCritDmg = Math.max(2, Math.round(heroCritDmg * 0.65));
+  }
+
+  let petDmg = 0;
+  const pet = (attacker && attacker.petId && (attacker.petHp || 0) > 0) ? getPetDataById(attacker.petId) : null;
+  if (pet) {
+    petDmg = pet.dmg;
+    const awk = attacker.petAwakening;
+    if (awk && awk.id === 'aw_titan') petDmg = Math.round(petDmg * 1.4);
+    if (awk && awk.id === 'aw_bolt') petDmg = Math.round(petDmg * 1.35);
+    if (awk && awk.id === 'aw_flame') petDmg += 10;
+  }
+
+  return {
+    elem: em,
+    elemMult: elemMult,
+    sameSyn: sameSyn,
+    heroNormalDmg: heroNormalDmg,
+    heroCritDmg: heroCritDmg,
+    petDmg: petDmg,
+    totalNormalDmg: heroNormalDmg + petDmg,
+    totalCritDmg: heroCritDmg + petDmg,
+    targetFixedDef: defInfo.fixedDef,
+    targetPctDef: Math.round(defInfo.pctDef * 100),
+    targetShield: Boolean(target && target.hasShield)
+  };
+}
+
+// ==================== 부활 횟수 제한 (4인: 자가 1회 / 8인: 자가 1회 + 팀원 1회 = 총 2회) ====================
 function getUsedReviveCount(h, heroesList, modeOverride) {
   if (!h) return 0;
   const selfUsed = h.selfReviveUsed ? 1 : 0;
@@ -985,64 +1051,32 @@ function canUseSelfRevive(h, heroesList, modeOverride) {
   return !h.selfReviveUsed && getUsedReviveCount(h, heroesList, modeOverride) < maxAllowed;
 }
 
-function ensureStatusArray(h) {
-  if (!h) return [];
-  if (!Array.isArray(h.statuses)) h.statuses = [];
-  return h.statuses;
-}
-
-function addHeroStatus(h, type, value) {
-  if (!h || h.isKO || !type) return;
-  const list = ensureStatusArray(h);
-  const existing = list.find(function(s){ return s.type === type; });
-  if (existing) {
-    existing.value = Math.max(existing.value || 0, value || 0);
-  } else {
-    list.push({ type: type, value: value || 0 });
-  }
-}
-
-function removeHeroStatus(h, type) {
-  if (!h || !Array.isArray(h.statuses)) return;
-  h.statuses = h.statuses.filter(function(s){ return s.type !== type; });
-}
-
-function hasHeroStatus(h, type) {
-  if (!h || !Array.isArray(h.statuses)) return null;
-  return h.statuses.find(function(s){ return s.type === type; }) || null;
-}
-
 function buildStatusBadgesHtml(h, heroesList, modeOverride) {
-  const list = ensureStatusArray(h);
   const parts = [];
   const teamMode = isTeamBattleMode(modeOverride);
   const revUsed = getUsedReviveCount(h, heroesList, modeOverride);
   if (teamMode) {
-    const selfTxt = h && h.selfReviveUsed ? '자가X' : '자가O';
+    const selfTxt = h && h.selfReviveUsed ? '혼자X' : '혼자O';
     const teamUsed = (Array.isArray(heroesList) ? heroesList : (typeof activeHeroes !== 'undefined' ? activeHeroes : [])).some(function(x){ return x && x.teamIdx === h.teamIdx && x.teamReviveUsed; });
-    const teamTxt = teamUsed ? '팀X' : '팀O';
-    parts.push('<span class="st-badge st-revive">🕊️ 부활 ' + revUsed + '/2 (' + selfTxt + '·' + teamTxt + ')</span>');
+    parts.push('<span class="st-badge st-revive">🕊️ 부활 ' + revUsed + '/2 (' + selfTxt + '·' + (teamUsed ? '팀X' : '팀O') + ')</span>');
   } else {
-    parts.push('<span class="st-badge st-revive">✨ 자가부활 ' + revUsed + '/1</span>');
+    parts.push('<span class="st-badge st-revive">✨ 혼자부활 ' + revUsed + '/1</span>');
   }
-
-  list.forEach(function(s) {
-    if (s.type === 'burn') parts.push('<span class="st-badge st-burn">🔥 화상 ' + s.value + '</span>');
-    else if (s.type === 'chill') parts.push('<span class="st-badge st-chill">💧 동상 -' + s.value + '</span>');
-    else if (s.type === 'shock') parts.push('<span class="st-badge st-shock">⚡ 감전 +' + s.value + '%</span>');
-    else if (s.type === 'crush') parts.push('<span class="st-badge st-crush">🪨 강타 +' + s.value + '</span>');
-  });
+  const def = getHeroDefenseSummary(h);
+  if (def.fixedDef > 0 || def.pctDef > 0) {
+    const dStr = [];
+    if (def.fixedDef > 0) dStr.push('-' + def.fixedDef);
+    if (def.pctDef > 0) dStr.push(Math.round(def.pctDef * 100) + '%');
+    parts.push('<span class="st-badge st-def">🛡️ 방어 ' + dStr.join('·') + '</span>');
+  }
   if (h && h.hasShield) parts.push('<span class="st-badge st-shield">🔮 보호막</span>');
   return parts.join('');
 }
 
 // ==================== 캐릭터 외형 옵션 ====================
 const SKIN_COLORS = [
-  { id: '#ffebcd', name: '밝은살구' },
-  { id: '#ffe0bd', name: '기본살구' },
-  { id: '#f1c27d', name: '따뜻한톤' },
-  { id: '#e0ac69', name: '건강한톤' },
-  { id: '#c68642', name: '구릿빛' }
+  { id: '#ffebcd', name: '밝은살구' }, { id: '#ffe0bd', name: '기본살구' },
+  { id: '#f1c27d', name: '따뜻한톤' }, { id: '#e0ac69', name: '건강한톤' }, { id: '#c68642', name: '구릿빛' }
 ];
 const HAIR_COLORS = [
   { id: '#222831', name: '검정' }, { id: '#6f4e37', name: '갈색' },
@@ -1054,84 +1088,80 @@ const HAIR_STYLES = [
   { id: 'bob',   name: '단발머리' }, { id: 'twin',  name: '양갈래' }
 ];
 
-// ==================== 4속성 × 3티어(총 12무기 · 150체력 템포 맞춤) ====================
+// ==================== 쉬운 초등학생 용어로 정리한 12무기 · 8장신구 · 9아이템(물약 가격 상향) · 10펫 ====================
 const SHOP_WEAPONS = [
-  { id: 'w_fire_1',  elem: 'fire',  tier: 1, tab: 'weapon', cost: 45,  icon: '🗡️', name: '불꽃 단검',      atk: 6,  crit: 0.10, burnDmg: 0,  chillVal: 0, shockCrit: 0,    crushPen: 0,  motion: 'quick',  desc: '[🔥불 · 1티어] 공격 +6 · 기본 단검' },
-  { id: 'w_fire_2',  elem: 'fire',  tier: 2, tab: 'weapon', cost: 105, icon: '🔥', name: '화염 검',        atk: 12, crit: 0.12, burnDmg: 10, chillVal: 0, shockCrit: 0,    crushPen: 0,  motion: 'fire',   desc: '[🔥불 · 2티어] 공격 +12 · [화상 10] 부여', epic: true },
-  { id: 'w_fire_3',  elem: 'fire',  tier: 3, tab: 'weapon', cost: 195, icon: '🌋', name: '업화 대검',      atk: 19, crit: 0.15, burnDmg: 18, chillVal: 0, shockCrit: 0,    crushPen: 0,  motion: 'meteor', desc: '[🔥불 · 3티어] 공격 +19 · [화상 18] 부여', epic: true },
+  { id: 'w_fire_1',  elem: 'fire',  tier: 1, tab: 'weapon', cost: 45,  icon: '🗡️', name: '불꽃 단검',   atk: 6,  crit: 0.10, motion: 'quick',  desc: '[🔥불 · 1단계] 공격력 +6 · 기본 단검' },
+  { id: 'w_fire_2',  elem: 'fire',  tier: 2, tab: 'weapon', cost: 105, icon: '🔥', name: '화염 검',     atk: 12, crit: 0.14, motion: 'fire',   desc: '[🔥불 · 2단계] 공격력 +12 · 강한 공격 확률 높음', epic: true },
+  { id: 'w_fire_3',  elem: 'fire',  tier: 3, tab: 'weapon', cost: 195, icon: '🌋', name: '불기둥 대검', atk: 19, crit: 0.18, motion: 'meteor', desc: '[🔥불 · 3단계] 공격력 +19 · 매우 강한 불꽃 검', epic: true },
 
-  { id: 'w_water_1', elem: 'water', tier: 1, tab: 'weapon', cost: 45,  icon: '🔱', name: '물결 창',        atk: 6,  crit: 0.10, burnDmg: 0,  chillVal: 0, shockCrit: 0,    crushPen: 0,  motion: 'quick',  desc: '[💧물 · 1티어] 공격 +6 · 기본 창' },
-  { id: 'w_water_2', elem: 'water', tier: 2, tab: 'weapon', cost: 105, icon: '❄️', name: '빙결의 창',      atk: 12, crit: 0.12, burnDmg: 0,  chillVal: 6, shockCrit: 0,    crushPen: 0,  motion: 'ice',    desc: '[💧물 · 2티어] 공격 +12 · [동상 -6] 부여', epic: true },
-  { id: 'w_water_3', elem: 'water', tier: 3, tab: 'weapon', cost: 195, icon: '🌊', name: '해류 쌍검',      atk: 19, crit: 0.16, burnDmg: 0,  chillVal: 11,shockCrit: 0,    crushPen: 0,  motion: 'twin',   desc: '[💧물 · 3티어] 공격 +19 · [동상 -11] 부여', epic: true },
+  { id: 'w_water_1', elem: 'water', tier: 1, tab: 'weapon', cost: 45,  icon: '🔱', name: '물결 창',     atk: 6,  crit: 0.10, motion: 'quick',  desc: '[💧물 · 1단계] 공격력 +6 · 기본 창' },
+  { id: 'w_water_2', elem: 'water', tier: 2, tab: 'weapon', cost: 105, icon: '❄️', name: '얼음 창',     atk: 12, crit: 0.14, motion: 'ice',    desc: '[💧물 · 2단계] 공격력 +12 · 차가운 얼음 창', epic: true },
+  { id: 'w_water_3', elem: 'water', tier: 3, tab: 'weapon', cost: 195, icon: '🌊', name: '파도 쌍검',   atk: 19, crit: 0.18, motion: 'twin',   desc: '[💧물 · 3단계] 공격력 +19 · 양손으로 빠르게 베기', epic: true },
 
-  { id: 'w_bolt_1',  elem: 'bolt',  tier: 1, tab: 'weapon', cost: 45,  icon: '🏹', name: '스파크 활',      atk: 6,  crit: 0.12, burnDmg: 0,  chillVal: 0, shockCrit: 0,    crushPen: 0,  motion: 'arrow',  desc: '[⚡번개 · 1티어] 공격 +6 · 기본 활' },
-  { id: 'w_bolt_2',  elem: 'bolt',  tier: 2, tab: 'weapon', cost: 105, icon: '⚡', name: '번개 지팡이',    atk: 12, crit: 0.14, burnDmg: 0,  chillVal: 0, shockCrit: 0.20, crushPen: 0,  motion: 'bolt',   desc: '[⚡번개 · 2티어] 공격 +12 · [감전 +20%] 부여', epic: true },
-  { id: 'w_bolt_3',  elem: 'bolt',  tier: 3, tab: 'weapon', cost: 195, icon: '🌩️', name: '뇌전 황금궁',    atk: 19, crit: 0.18, burnDmg: 0,  chillVal: 0, shockCrit: 0.35, crushPen: 0,  motion: 'arrow',  desc: '[⚡번개 · 3티어] 공격 +19 · [감전 +35%] 부여', epic: true },
+  { id: 'w_bolt_1',  elem: 'bolt',  tier: 1, tab: 'weapon', cost: 45,  icon: '🏹', name: '번개 활',     atk: 6,  crit: 0.12, motion: 'arrow',  desc: '[⚡번개 · 1단계] 공격력 +6 · 기본 활' },
+  { id: 'w_bolt_2',  elem: 'bolt',  tier: 2, tab: 'weapon', cost: 105, icon: '⚡', name: '번개 지팡이', atk: 12, crit: 0.16, motion: 'bolt',   desc: '[⚡번개 · 2단계] 공격력 +12 · 하늘에서 번개 낙하', epic: true },
+  { id: 'w_bolt_3',  elem: 'bolt',  tier: 3, tab: 'weapon', cost: 195, icon: '🌩️', name: '황금 번개활', atk: 19, crit: 0.22, motion: 'arrow',  desc: '[⚡번개 · 3단계] 공격력 +19 · 강한 공격 확률 최고', epic: true },
 
-  { id: 'w_earth_1', elem: 'earth', tier: 1, tab: 'weapon', cost: 45,  icon: '🪨', name: '바위 망치',      atk: 6,  crit: 0.10, burnDmg: 0,  chillVal: 0, shockCrit: 0,    crushPen: 0,  motion: 'heavy',  desc: '[🪨대지 · 1티어] 공격 +6 · 기본 망치' },
-  { id: 'w_earth_2', elem: 'earth', tier: 2, tab: 'weapon', cost: 105, icon: '🪓', name: '대지 분쇄 도끼', atk: 12, crit: 0.10, burnDmg: 0,  chillVal: 0, shockCrit: 0,    crushPen: 9,  motion: 'heavy',  desc: '[🪨대지 · 2티어] 공격 +12 · [강타 +9] 부여', epic: true },
-  { id: 'w_earth_3', elem: 'earth', tier: 3, tab: 'weapon', cost: 195, icon: '🏔️', name: '대지 분쇄자',    atk: 19, crit: 0.14, burnDmg: 0,  chillVal: 0, shockCrit: 0,    crushPen: 16, motion: 'heavy',  desc: '[🪨대지 · 3티어] 공격 +19 · [강타 +16] 부여', epic: true }
+  { id: 'w_earth_1', elem: 'earth', tier: 1, tab: 'weapon', cost: 45,  icon: '🪨', name: '돌 망치',     atk: 6,  crit: 0.10, motion: 'heavy',  desc: '[🪨대지 · 1단계] 공격력 +6 · 기본 망치' },
+  { id: 'w_earth_2', elem: 'earth', tier: 2, tab: 'weapon', cost: 105, icon: '🪓', name: '바위 도끼',   atk: 12, crit: 0.14, motion: 'heavy',  desc: '[🪨대지 · 2단계] 공격력 +12 · 묵직한 큰 도끼', epic: true },
+  { id: 'w_earth_3', elem: 'earth', tier: 3, tab: 'weapon', cost: 195, icon: '🏔️', name: '거대 암석망치', atk: 19, crit: 0.18, motion: 'heavy', desc: '[🪨대지 · 3단계] 공격력 +19 · 땅을 울리는 거대 망치', epic: true }
 ];
 
 const SHOP_ACCS = [
-  { id: 'a_boots',    tab: 'acc', cost: 45,  icon: '🥾', name: '신속의 장화',   dodge: 0.14, def: 0,  pctDef: 0,    goldTurn: 0,  critMult: 0,   desc: '상대 공격 회피 확률 +14%' },
-  { id: 'a_shield',   tab: 'acc', cost: 65,  icon: '🛡️', name: '강철 방패',     dodge: 0,    def: 7,  pctDef: 0,    goldTurn: 0,  critMult: 0,   desc: '받는 데미지 -7 고정 감소' },
-  { id: 'a_p_shield', tab: 'acc', cost: 95,  icon: '🔰', name: '수호의 방패',   dodge: 0,    def: 0,  pctDef: 0.25, goldTurn: 0,  critMult: 0,   desc: '받는 데미지 25% 비율 감소', epic: true },
-  { id: 'a_cape',     tab: 'acc', cost: 85,  icon: '🧥', name: '마법사 망토',   dodge: 0,    def: 0,  pctDef: 0,    goldTurn: 15, critMult: 0,   desc: '라운드마다 +15G 획득' },
-  { id: 'a_wings',    tab: 'acc', cost: 115, icon: '🪽', name: '천사의 날개',   dodge: 0.20, def: 0,  pctDef: 0,    goldTurn: 0,  critMult: 0,   desc: '상대 공격 회피 확률 +20%', epic: true },
-  { id: 'a_crown',    tab: 'acc', cost: 145, icon: '👑', name: '황금 왕관',     dodge: 0,    def: 0,  pctDef: 0,    goldTurn: 25, critMult: 0,   desc: '라운드마다 +25G 획득', epic: true },
-  { id: 'a_gshield',  tab: 'acc', cost: 165, icon: '💠', name: '성기사 방패',   dodge: 0,    def: 7,  pctDef: 0.35, goldTurn: 0,  critMult: 0,   desc: '받는 데미지 35% 감소 + 추가 -7', epic: true },
-  { id: 'a_horns',    tab: 'acc', cost: 175, icon: '😈', name: '악마의 뿔',     dodge: 0,    def: 0,  pctDef: 0,    goldTurn: 0,  critMult: 0.35,desc: '치명타 데미지 강화' }
+  { id: 'a_boots',    tab: 'acc', cost: 45,  icon: '🥾', name: '날쌘 장화',   dodge: 0.14, def: 0, pctDef: 0,    goldTurn: 0,  desc: '상대 공격 피하기 확률 +14%' },
+  { id: 'a_shield',   tab: 'acc', cost: 65,  icon: '🛡️', name: '강철 방패',   dodge: 0,    def: 7, pctDef: 0,    goldTurn: 0,  desc: '받는 피해 -7 줄여줌' },
+  { id: 'a_p_shield', tab: 'acc', cost: 95,  icon: '🔰', name: '튼튼 방패',   dodge: 0,    def: 0, pctDef: 0.25, goldTurn: 0,  desc: '받는 피해 25% 줄여줌', epic: true },
+  { id: 'a_cape',     tab: 'acc', cost: 85,  icon: '🧥', name: '마법사 망토', dodge: 0,    def: 0, pctDef: 0,    goldTurn: 15, desc: '라운드마다 +15G 보너스' },
+  { id: 'a_wings',    tab: 'acc', cost: 115, icon: '🪽', name: '천사 날개',   dodge: 0.20, def: 0, pctDef: 0,    goldTurn: 0,  desc: '상대 공격 피하기 확률 +20%', epic: true },
+  { id: 'a_crown',    tab: 'acc', cost: 145, icon: '👑', name: '황금 왕관',   dodge: 0,    def: 0, pctDef: 0,    goldTurn: 25, desc: '라운드마다 +25G 보너스', epic: true },
+  { id: 'a_gshield',  tab: 'acc', cost: 165, icon: '💠', name: '황금 방패',   dodge: 0,    def: 7, pctDef: 0.35, goldTurn: 0,  desc: '받는 피해 35% 줄이고 -7 추가 방어', epic: true },
+  { id: 'a_horns',    tab: 'acc', cost: 175, icon: '😈', name: '용사의 뿔',   dodge: 0,    def: 0, pctDef: 0,    goldTurn: 0,  desc: '강한 공격이 터질 때 피해가 훨씬 커짐', epic: true }
 ];
 
 const SHOP_ITEMS = [
-  { id: 'i_heal1',       tab: 'item', cost: 25,  icon: '🩹', name: '체력 물약',      needTarget: false, secret: false, teamOnly: false, desc: '내 체력 +60 회복 (최대 300)' },
-  { id: 'i_heal2',       tab: 'item', cost: 55,  icon: '💖', name: '대형 체력 물약', needTarget: false, secret: false, teamOnly: false, desc: '내 체력 +115 회복 (최대 300)' },
-  { id: 'i_shield',      tab: 'item', cost: 45,  icon: '🔮', name: '마법 보호막',    needTarget: false, secret: false, teamOnly: false, desc: '다음 공격·아이템 1회 완전 방어' },
-  { id: 'i_self_revive', tab: 'item', cost: 90,  icon: '✨', name: '자가 부활 깃털', needTarget: false, secret: false, teamOnly: false, desc: '기절한 나 혼자 체력 80 부활 (개인 1회)', epic: true },
-  { id: 'i_revive',      tab: 'item', cost: 130, icon: '🕊️', name: '팀원 부활 성수', needTarget: false, secret: false, teamOnly: true,  desc: '기절한 같은 팀원 체력 80 부활 (팀 1회)', epic: true },
-  { id: 'i_steal',       tab: 'item', cost: 75,  icon: '🥷', name: '은밀한 소매치기', needTarget: true,  secret: true,  teamOnly: false, desc: '상대 돈 35G 훔치기 (미니게임 뒤 몰아발동)', epic: true },
-  { id: 'i_zap',         tab: 'item', cost: 45,  icon: '⚡', name: '깜짝 낙뢰',      needTarget: true,  secret: false, teamOnly: false, desc: '상대 체력 -45 피해 (미니게임 뒤 몰아발동)' },
-  { id: 'i_poison',      tab: 'item', cost: 65,  icon: '☠️', name: '독안개',         needTarget: true,  secret: false, teamOnly: false, desc: '대상 진영 전체 체력 -35 (미니게임 뒤 몰아발동)', epic: true },
-  { id: 'i_meteor',      tab: 'item', cost: 105, icon: '☄️', name: '대운석 소환',    needTarget: true,  secret: false, teamOnly: false, desc: '상대 체력 -80 피해 (미니게임 뒤 몰아발동)', epic: true }
+  { id: 'i_heal1',       tab: 'item', cost: 45,  icon: '🩹', name: '체력 회복약',      needTarget: false, secret: false, teamOnly: false, desc: '내 체력 +60 회복 (최대 300 · 즉시 사용)' },
+  { id: 'i_heal2',       tab: 'item', cost: 95,  icon: '💖', name: '대형 체력 회복약', needTarget: false, secret: false, teamOnly: false, desc: '내 체력 +115 회복 (최대 300 · 즉시 사용)' },
+  { id: 'i_shield',      tab: 'item', cost: 55,  icon: '🔮', name: '마법 보호막',      needTarget: false, secret: false, teamOnly: false, desc: '다음 상대 공격 1번 완전히 막아냄 (즉시 사용)' },
+  { id: 'i_self_revive', tab: 'item', cost: 95,  icon: '✨', name: '혼자 부활 깃털',   needTarget: false, secret: false, teamOnly: false, desc: '기절한 나 혼자 체력 80으로 부활 (개인 1회)', epic: true },
+  { id: 'i_revive',      tab: 'item', cost: 135, icon: '🕊️', name: '팀원 부활 성수',   needTarget: false, secret: false, teamOnly: true,  desc: '기절한 우리 팀원 체력 80으로 부활 (팀 1회)', epic: true },
+  { id: 'i_steal',       tab: 'item', cost: 75,  icon: '🥷', name: '은밀한 소매치기',  needTarget: true,  secret: true,  teamOnly: false, desc: '상대 돈 35G 훔치기 (미니게임 뒤 몰아발동)', epic: true },
+  { id: 'i_zap',         tab: 'item', cost: 50,  icon: '⚡', name: '깜짝 번개',        needTarget: true,  secret: false, teamOnly: false, desc: '상대 체력 -45 피해 (미니게임 뒤 몰아발동)' },
+  { id: 'i_poison',      tab: 'item', cost: 70,  icon: '☠️', name: '독안개 구름',      needTarget: true,  secret: false, teamOnly: false, desc: '상대 진영 체력 -35 피해 (미니게임 뒤 몰아발동)', epic: true },
+  { id: 'i_meteor',      tab: 'item', cost: 110, icon: '☄️', name: '거대 운석 낙하',   needTarget: true,  secret: false, teamOnly: false, desc: '상대 체력 -80 큰 피해 (미니게임 뒤 몰아발동)', epic: true }
 ];
 
 const SHOP_PETS = [
-  { id: 'p_chick',   tab: 'pet', tier: 1,  cost: 30,  feedCost: 5,  icon: '🐥', name: '아기 병아리', dmg: 6,  maxHp: 45,  size: 0.82, color: 0xfffa65, style: 'peck',       desc: '공격 +6 · 체력 45 · 먹이 5G' },
-  { id: 'p_rabbit',  tab: 'pet', tier: 2,  cost: 45,  feedCost: 5,  icon: '🐰', name: '산토끼',      dmg: 8,  maxHp: 52,  size: 0.90, color: 0xffffff, style: 'hop',        desc: '공격 +8 · 체력 52 · 먹이 5G' },
-  { id: 'p_dog',     tab: 'pet', tier: 3,  cost: 60,  feedCost: 5,  icon: '🐶', name: '시바견',      dmg: 11, maxHp: 60,  size: 0.98, color: 0xf39c12, style: 'bark_ram',   desc: '공격 +11 · 체력 60 · 먹이 5G' },
-  { id: 'p_fox',     tab: 'pet', tier: 4,  cost: 80,  feedCost: 10, icon: '🦊', name: '불여우',      dmg: 14, maxHp: 68,  size: 1.06, color: 0xe67e22, style: 'fox_spin',   desc: '공격 +14 · 체력 68 · 먹이 10G' },
-  { id: 'p_wolf',    tab: 'pet', tier: 5,  cost: 105, feedCost: 10, icon: '🐺', name: '설원 늑대',   dmg: 17, maxHp: 75,  size: 1.16, color: 0xbdc3c7, style: 'wolf_dash',  desc: '공격 +17 · 체력 75 · 먹이 10G' },
-  { id: 'p_bear',    tab: 'pet', tier: 6,  cost: 135, feedCost: 10, icon: '🐻', name: '그리즐리 곰', dmg: 21, maxHp: 85,  size: 1.28, color: 0x7b3f00, style: 'slam',       desc: '공격 +21 · 체력 85 · 먹이 10G', epic: true },
-  { id: 'p_tiger',   tab: 'pet', tier: 7,  cost: 170, feedCost: 15, icon: '🐯', name: '백호',        dmg: 26, maxHp: 92,  size: 1.38, color: 0xf5f6fa, style: 'tiger_claw', desc: '공격 +26 · 체력 92 · 먹이 15G', epic: true },
-  { id: 'p_lion',    tab: 'pet', tier: 8,  cost: 210, feedCost: 15, icon: '🦁', name: '황금 사자',   dmg: 32, maxHp: 102, size: 1.48, color: 0xffd32a, style: 'lion_roar',  desc: '공격 +32 · 체력 102 · 먹이 15G', epic: true },
-  { id: 'p_phoenix', tab: 'pet', tier: 9,  cost: 265, feedCost: 20, icon: '🦅', name: '불사조',      dmg: 38, maxHp: 112, size: 1.60, color: 0xff4757, style: 'breath', flying: true, desc: '공격 +38 · 체력 112 · 먹이 20G', epic: true },
-  { id: 'p_dragon',  tab: 'pet', tier: 10, cost: 340, feedCost: 20, icon: '🐉', name: '황금 드래곤', dmg: 45, maxHp: 125, size: 1.82, color: 0xffa502, style: 'breath', flying: true, desc: '공격 +45 · 체력 125 · 먹이 20G', epic: true }
+  { id: 'p_chick',   tab: 'pet', tier: 1,  cost: 30,  feedCost: 5,  icon: '🐥', name: '아기 병아리', dmg: 6,  maxHp: 45,  size: 0.82, color: 0xfffa65, style: 'peck',       desc: '공격 +6 · 체력 45 · 콕콕 쪼기 공격' },
+  { id: 'p_rabbit',  tab: 'pet', tier: 2,  cost: 45,  feedCost: 5,  icon: '🐰', name: '산토끼',      dmg: 8,  maxHp: 52,  size: 0.90, color: 0xffffff, style: 'hop',        desc: '공격 +8 · 체력 52 · 깡충 점프 박치기' },
+  { id: 'p_dog',     tab: 'pet', tier: 3,  cost: 60,  feedCost: 5,  icon: '🐶', name: '시바견',      dmg: 11, maxHp: 60,  size: 0.98, color: 0xf39c12, style: 'bark_ram',   desc: '공격 +11 · 체력 60 · 멍멍 질주 박치기' },
+  { id: 'p_fox',     tab: 'pet', tier: 4,  cost: 80,  feedCost: 10, icon: '🦊', name: '불여우',      dmg: 14, maxHp: 68,  size: 1.06, color: 0xe67e22, style: 'fox_spin',   desc: '공격 +14 · 체력 68 · 빙글빙글 꼬리 회전' },
+  { id: 'p_wolf',    tab: 'pet', tier: 5,  cost: 105, feedCost: 10, icon: '🐺', name: '설원 늑대',   dmg: 17, maxHp: 75,  size: 1.16, color: 0xbdc3c7, style: 'wolf_dash',  desc: '공격 +17 · 체력 75 · 빠른 돌진 물어뜯기' },
+  { id: 'p_bear',    tab: 'pet', tier: 6,  cost: 135, feedCost: 10, icon: '🐻', name: '그리즐리 곰', dmg: 21, maxHp: 85,  size: 1.28, color: 0x8d5524, style: 'slam',       desc: '공격 +21 · 체력 85 · 쿵! 양손 내려찍기', epic: true },
+  { id: 'p_tiger',   tab: 'pet', tier: 7,  cost: 170, feedCost: 15, icon: '🐯', name: '백호',        dmg: 26, maxHp: 92,  size: 1.38, color: 0xf5f6fa, style: 'tiger_claw', desc: '공격 +26 · 체력 92 · 날카로운 발톱 회전', epic: true },
+  { id: 'p_lion',    tab: 'pet', tier: 8,  cost: 210, feedCost: 15, icon: '🦁', name: '황금 사자',   dmg: 32, maxHp: 102, size: 1.48, color: 0xffd32a, style: 'lion_roar',  desc: '공격 +32 · 체력 102 · 어흥! 황금 충격파', epic: true },
+  { id: 'p_phoenix', tab: 'pet', tier: 9,  cost: 265, feedCost: 20, icon: '🦅', name: '불사조',      dmg: 38, maxHp: 112, size: 1.60, color: 0xff4757, style: 'breath', flying: true, desc: '공격 +38 · 체력 112 · 하늘에서 불꽃 발사!', epic: true },
+  { id: 'p_dragon',  tab: 'pet', tier: 10, cost: 340, feedCost: 20, icon: '🐉', name: '황금 드래곤', dmg: 45, maxHp: 125, size: 1.82, color: 0xffa502, style: 'breath', flying: true, desc: '공격 +45 · 체력 125 · 거대한 화염 브레스 발사!', epic: true }
 ];
 
 const PET_AWAKENINGS = [
-  { id: 'aw_flame',     hidden: false, chance: 0.17, icon: '🔥', name: '화염 숨결',     desc: '공격 시 화상 추가 피해 +10' },
-  { id: 'aw_bolt',      hidden: false, chance: 0.17, icon: '⚡', name: '질풍 번개',     desc: '공격 피해 1.35배 강화' },
-  { id: 'aw_frost',     hidden: false, chance: 0.17, icon: '❄️', name: '빙결 송곳니',   desc: '피격 적 [동상 -8] 부여' },
-  { id: 'aw_guard',     hidden: false, chance: 0.17, icon: '🛡️', name: '수호 방패',     desc: '주인 피격 시 피해 35% 감소(펫 -6)' },
-  { id: 'aw_gold',      hidden: false, chance: 0.17, icon: '💰', name: '황금 발톱',     desc: '공격 시 주인에게 +15G 지급' },
-  { id: 'aw_dual_elem', hidden: true,  chance: 0.08, icon: '🌀', name: '듀얼 속성 각성', desc: '[히든] 공격 속성 1개 추가' },
-  { id: 'aw_titan',     hidden: true,  chance: 0.08, icon: '🌟', name: '거대화 타이탄', desc: '[히든] 펫 크기 증가·공격 +40%·체력 +35' },
-  { id: 'aw_divine',    hidden: true,  chance: 0.01, icon: '👑', name: '신수 강림 (1%)', desc: '[극희귀 1%] 전체 적 광역 피해 + 체력 +20' }
+  { id: 'aw_flame',     hidden: false, chance: 0.17, icon: '🔥', name: '불꽃 숨결',     desc: '펫 공격 시 추가 피해 +10' },
+  { id: 'aw_bolt',      hidden: false, chance: 0.17, icon: '⚡', name: '번개 발톱',     desc: '펫 공격 피해 1.35배 강화' },
+  { id: 'aw_heal',      hidden: false, chance: 0.17, icon: '💚', name: '생명 기운',     desc: '펫 공격 시 주인 체력 +12 회복' },
+  { id: 'aw_guard',     hidden: false, chance: 0.17, icon: '🛡️', name: '방어 방패',     desc: '주인이 맞을 때 피해 35% 줄여줌' },
+  { id: 'aw_gold',      hidden: false, chance: 0.17, icon: '💰', name: '황금 발톱',     desc: '펫 공격 시 주인에게 +15G 보너스' },
+  { id: 'aw_dual_elem', hidden: true,  chance: 0.08, icon: '🌀', name: '두 가지 속성',  desc: '[히든] 내 무기에 속성 1개 추가' },
+  { id: 'aw_titan',     hidden: true,  chance: 0.08, icon: '🌟', name: '거대 타이탄',   desc: '[히든] 펫이 엄청 커지고 공격 +40% · 체력 +35' },
+  { id: 'aw_divine',    hidden: true,  chance: 0.01, icon: '👑', name: '전설 신수 (1%)', desc: '[극희귀 1%] 상대 전체 번개 피해 + 내 체력 +20' }
 ];
 
 function rollPetAwakeningSkill(hero) {
   const r = Math.random();
-  let acc = 0;
-  let picked = PET_AWAKENINGS[0];
+  let acc = 0, picked = PET_AWAKENINGS[0];
   for (let i = 0; i < PET_AWAKENINGS.length; i++) {
     acc += PET_AWAKENINGS[i].chance;
     if (r <= acc) { picked = PET_AWAKENINGS[i]; break; }
   }
-  const result = {
-    id: picked.id, name: picked.name, icon: picked.icon,
-    hidden: Boolean(picked.hidden), desc: picked.desc, extraElem: null
-  };
+  const result = { id: picked.id, name: picked.name, icon: picked.icon, hidden: Boolean(picked.hidden), desc: picked.desc, extraElem: null };
   if (picked.id === 'aw_dual_elem') {
     const curElems = getHeroAttackElements(hero);
     const cands = ALL_ELEM_KEYS.filter(function(k){ return curElems.indexOf(k) === -1; });
@@ -1147,7 +1177,7 @@ function getShopItemById(id) { return ALL_SHOP_ITEMS.find(function(x){ return x.
 function getPetDataById(id) { return SHOP_PETS.find(function(x){ return x.id === id; }); }
 function getWeaponDataById(id) { return SHOP_WEAPONS.find(function(x){ return x.id === id; }); }
 
-// ==================== Firebase 실시간 멀티플레이 연결 ====================
+// ==================== Firebase 실시간 연결 ====================
 const DEFAULT_FIREBASE_URL = "https://castle-23d2c-default-rtdb.asia-southeast1.firebasedatabase.app";
 let appRole = null;
 let fbApp = null, fbDb = null, fbDbUrl = '', roomCode = '';
@@ -1184,7 +1214,7 @@ function connectFirebase(dbUrl) {
     if (!window.firebase) return false;
     fbDbUrl = dbUrl.replace(/\/+$/, '');
     if (firebase.apps && firebase.apps.length > 0) firebase.apps.forEach(function(a) { try { a.delete(); } catch (e) {} });
-    fbApp = firebase.initializeApp({ databaseURL: fbDbUrl }, 'heroV7_' + Date.now());
+    fbApp = firebase.initializeApp({ databaseURL: fbDbUrl }, 'heroV9_' + Date.now());
     fbDb = fbApp.database();
     if (badge) { badge.innerText = '✅ 서버 연결 완료'; badge.style.color = '#218c53'; }
     return true;
@@ -1202,6 +1232,7 @@ let hostStealState = null;
 let hostRolledDiceVal = null;
 let hostRolledGolden = false;
 let hostActiveEvent = null;
+let hostListenersAttached = false;
 
 function enterHostMode() {
   if (!fbDb) { alert('서버 연결을 확인해 주세요.'); return; }
@@ -1218,50 +1249,45 @@ function enterHostMode() {
 
   fbDb.ref('rooms/' + roomCode).set({ createdAt: Date.now(), state: { phase: 'setup', playerCountMode: playerCountMode, mapTheme: hostMapTheme, heroes: [] } });
 
-  fbDb.ref('rooms/' + roomCode + '/players').on('value', function(snap) {
-    connectedHeroesMap = snap.val() || {};
-    if (typeof updateConnDotsUI === 'function') updateConnDotsUI();
-  });
-
-  fbDb.ref('rooms/' + roomCode + '/heroCustom').on('value', function(snap) {
-    const customs = snap.val() || {};
-    if (typeof applyHeroCustomFromFirebase === 'function') applyHeroCustomFromFirebase(customs);
-  });
-
-  fbDb.ref('rooms/' + roomCode + '/action').on('value', function(snap) {
-    const act = snap.val();
-    if (!act || !act.id || act.id === lastProcessedActionId) return;
-    lastProcessedActionId = act.id;
-    if (typeof handleHostPlayerAction === 'function') handleHostPlayerAction(act);
-  });
-
-  fbDb.ref('rooms/' + roomCode + '/stealClaim').on('value', function(snap) {
-    const claim = snap.val();
-    if (!claim || !hostStealState || hostGamePhase !== 'steal_buzzer') return;
-    if (claim.stealId !== hostStealState.id) return;
-    const excluded = hostStealState.excludedHeroIdxs || [];
-    if (excluded.indexOf(claim.heroIdx) !== -1) return;
-    if (hostStealState.winnerHeroIdx === -1 && typeof handleHostStealClaimed === 'function') handleHostStealClaimed(claim.heroIdx);
-  });
-
-  fbDb.ref('rooms/' + roomCode + '/shopOrders').on('child_added', function(snap) {
-    const order = snap.val(), key = snap.key;
-    if (!order || !key || processedShopOrderIds[key]) return;
-    processedShopOrderIds[key] = true;
-    if (typeof handleHostShopOrder === 'function') handleHostShopOrder(order);
-  });
-
-  fbDb.ref('rooms/' + roomCode + '/duelActions').on('child_added', function(snap) {
-    const act = snap.val(), key = snap.key;
-    if (!act || !key || processedDuelActionIds[key]) return;
-    processedDuelActionIds[key] = true;
-    if (typeof handleHostDuelAction === 'function') handleHostDuelAction(act);
-  });
-
-  fbDb.ref('rooms/' + roomCode + '/eventSubs').on('value', function(snap) {
-    liveEventSubs = snap.val() || {};
-    if (typeof renderHostEventLiveCards === 'function') renderHostEventLiveCards();
-  });
+  if (!hostListenersAttached) {
+    hostListenersAttached = true;
+    fbDb.ref('rooms/' + roomCode + '/players').on('value', function(snap) {
+      connectedHeroesMap = snap.val() || {};
+      if (typeof updateConnDotsUI === 'function') updateConnDotsUI();
+    });
+    fbDb.ref('rooms/' + roomCode + '/heroCustom').on('value', function(snap) {
+      if (typeof applyHeroCustomFromFirebase === 'function') applyHeroCustomFromFirebase(snap.val() || {});
+    });
+    fbDb.ref('rooms/' + roomCode + '/action').on('value', function(snap) {
+      const act = snap.val();
+      if (!act || !act.id || act.id === lastProcessedActionId) return;
+      lastProcessedActionId = act.id;
+      if (typeof handleHostPlayerAction === 'function') handleHostPlayerAction(act);
+    });
+    fbDb.ref('rooms/' + roomCode + '/stealClaim').on('value', function(snap) {
+      const claim = snap.val();
+      if (!claim || !hostStealState || hostGamePhase !== 'steal_buzzer') return;
+      if (claim.stealId !== hostStealState.id) return;
+      if ((hostStealState.excludedHeroIdxs || []).indexOf(claim.heroIdx) !== -1) return;
+      if (hostStealState.winnerHeroIdx === -1 && typeof handleHostStealClaimed === 'function') handleHostStealClaimed(claim.heroIdx);
+    });
+    fbDb.ref('rooms/' + roomCode + '/shopOrders').on('child_added', function(snap) {
+      const order = snap.val(), key = snap.key;
+      if (!order || !key || processedShopOrderIds[key]) return;
+      processedShopOrderIds[key] = true;
+      if (typeof handleHostShopOrder === 'function') handleHostShopOrder(order);
+    });
+    fbDb.ref('rooms/' + roomCode + '/duelActions').on('child_added', function(snap) {
+      const act = snap.val(), key = snap.key;
+      if (!act || !key || processedDuelActionIds[key]) return;
+      processedDuelActionIds[key] = true;
+      if (typeof handleHostDuelAction === 'function') handleHostDuelAction(act);
+    });
+    fbDb.ref('rooms/' + roomCode + '/eventSubs').on('value', function(snap) {
+      liveEventSubs = snap.val() || {};
+      if (typeof renderHostEventLiveCards === 'function') renderHostEventLiveCards();
+    });
+  }
 }
 
 function openQrModal() {
@@ -1284,11 +1310,9 @@ function syncStateToFirebase() {
         isKO: Boolean(h.isKO), ultUsed: Boolean(h.ultUsed), doubleDice: Boolean(h.doubleDice),
         sureCrit: Boolean(h.sureCrit), hasShield: Boolean(h.hasShield),
         selfReviveUsed: Boolean(h.selfReviveUsed), teamReviveUsed: Boolean(h.teamReviveUsed),
-        statuses: h.statuses || [],
         weaponId: h.weaponId || null, accIds: h.accIds || [],
         petId: h.petId || null, petHp: h.petHp || 0, petMaxHp: h.petMaxHp || 0,
-        petAwakening: h.petAwakening || null,
-        custom: h.custom || null
+        petAwakening: h.petAwakening || null, custom: h.custom || null
       };
     });
     const reservedByHero = {};
@@ -1298,29 +1322,39 @@ function syncStateToFirebase() {
     });
     fbDb.ref('rooms/' + roomCode + '/state').set({
       phase: hostGamePhase, playerCountMode: playerCountMode, mapTheme: hostMapTheme, roundNumber: roundNumber || 1,
-      turnOrderHeroIdx: currentTurnHeroIdx || 0,
-      controllingHeroIdx: currentActingHeroIdx || 0,
+      turnOrderHeroIdx: currentTurnHeroIdx || 0, controllingHeroIdx: currentActingHeroIdx || 0,
       rolledDiceVal: hostRolledDiceVal, rolledGolden: hostRolledGolden,
       heroes: heroesSlim, reservedByHero: reservedByHero,
-      currentQuiz: hostCurrentQuizObj || null,
-      stealState: hostStealState || null, activeEvent: hostActiveEvent || null, ts: Date.now()
+      currentQuiz: hostCurrentQuizObj || null, stealState: hostStealState || null, activeEvent: hostActiveEvent || null, ts: Date.now()
     });
   } catch (e) {}
 }
 
-// ==================== 학생 태블릿 컨트롤러 (타이머 갱신 시 타자판 유지 · 4인/8인 호환) ====================
+// ==================== 학생 태블릿 컨트롤러 (멈춤 없는 주사위 게이지 · 예상 피해 표시 · 내 정보창) ====================
 let pSubTab = 'battle';
 let pShopOpen = false, pShopTab = 'weapon', pPendingTargetShopItem = null;
 let pCustomOpen = false, pCustomLocked = false;
 let pMyCustom = { skinColor: '#ffe0bd', hairColor: '#222831', hairStyle: 'short' };
-let pDiceCharging = false, pDicePos = 0, pDiceDir = 1, pDiceTimer = null, pDiceSentKey = '';
+let pDiceCharging = false, pDicePos = 0, pDiceDir = 1, pDiceRafId = null, pDiceSafetyTimer = null, pDiceLastTs = 0, pDiceSentKey = '';
 let pDeployKey = '', pStatTotal = 0, pStatHp = 0, pStatAtk = 0, pStatGold = 0, pTargetHeroIdx = null;
 let pBuzzerInterval = null;
 let pEvState = { id: '', shortRendered: false, submitted: false, clicks: 0, mathIdx: 0, mathStart: 0, mathWrong: 0, mathList: [] };
 
+function stopDiceChargeTimers() {
+  pDiceCharging = false;
+  if (pDiceRafId) { cancelAnimationFrame(pDiceRafId); pDiceRafId = null; }
+  if (pDiceSafetyTimer) { clearTimeout(pDiceSafetyTimer); pDiceSafetyTimer = null; }
+}
+
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden && pDiceCharging) {
+    releaseDicePowerCharge(null);
+  }
+});
+
 function switchPlayerSubTab(tab) {
   pSubTab = tab;
-  ['battle', 'pet', 'inv'].forEach(function(t) {
+  ['battle', 'pet', 'info'].forEach(function(t) {
     const btn = document.getElementById('p-nav-' + t);
     const box = document.getElementById('p-subtab-' + t);
     if (btn) btn.className = 'p-nav-btn' + (t === tab ? ' active-nav' : '');
@@ -1329,7 +1363,7 @@ function switchPlayerSubTab(tab) {
   if (latestRoomState && latestRoomState.heroes && latestRoomState.heroes[myHeroIdx]) {
     const me = latestRoomState.heroes[myHeroIdx];
     renderPlayerPetCareBox(me);
-    renderPlayerInventoryBox(me, latestRoomState.heroes);
+    renderPlayerMyInfoBox(me, latestRoomState.heroes);
   }
 }
 
@@ -1395,8 +1429,7 @@ function openPlayerCustomView() {
 }
 
 function finishPlayerCustom() {
-  pCustomOpen = false;
-  pCustomLocked = true;
+  pCustomOpen = false; pCustomLocked = true;
   if (fbDb && roomCode && myHeroIdx !== -1) {
     fbDb.ref('rooms/' + roomCode + '/heroCustom/' + myHeroIdx).set(pMyCustom);
     fbDb.ref('rooms/' + roomCode + '/players/' + myHeroIdx).set({ online: true, customizing: false, ts: Date.now() });
@@ -1408,83 +1441,47 @@ function finishPlayerCustom() {
 
 function setMyCustom(field, val) {
   pMyCustom[field] = val;
-  renderPlayerCustomControls();
-  drawPreviewHero();
-  if (fbDb && roomCode && myHeroIdx !== -1) {
-    fbDb.ref('rooms/' + roomCode + '/heroCustom/' + myHeroIdx).set(pMyCustom);
-  }
+  renderPlayerCustomControls(); drawPreviewHero();
+  if (fbDb && roomCode && myHeroIdx !== -1) fbDb.ref('rooms/' + roomCode + '/heroCustom/' + myHeroIdx).set(pMyCustom);
 }
 
 function drawPreviewHero() {
   const c = document.getElementById('p-preview-canvas'); if (!c) return;
-  const ctx = c.getContext('2d');
-  ctx.clearRect(0, 0, 200, 200);
-
+  const ctx = c.getContext('2d'); ctx.clearRect(0, 0, 200, 200);
   const h = (latestRoomState && latestRoomState.heroes && latestRoomState.heroes[myHeroIdx]) ? latestRoomState.heroes[myHeroIdx] : { teamColor: '#ff5252', gender: 'M' };
-  const skin = pMyCustom.skinColor || '#ffe0bd';
-  const hair = pMyCustom.hairColor || '#222831';
-  const style = pMyCustom.hairStyle || 'short';
+  const skin = pMyCustom.skinColor || '#ffe0bd', hair = pMyCustom.hairColor || '#222831', style = pMyCustom.hairStyle || 'short';
 
   ctx.fillStyle = hair;
-  if (style === 'bob') {
-    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(54, 62, 92, 62, 20); else ctx.rect(54, 62, 92, 62); ctx.fill();
-  } else if (style === 'twin') {
-    ctx.beginPath(); ctx.ellipse(46, 98, 16, 36, 0.2, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(154, 98, 16, 36, -0.2, 0, Math.PI * 2); ctx.fill();
-  }
+  if (style === 'bob') { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(54, 62, 92, 62, 20); else ctx.rect(54, 62, 92, 62); ctx.fill(); }
+  else if (style === 'twin') { ctx.beginPath(); ctx.ellipse(46, 98, 16, 36, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(154, 98, 16, 36, -0.2, 0, Math.PI * 2); ctx.fill(); }
 
   ctx.fillStyle = h.teamColor || '#ff5252';
   ctx.beginPath();
-  if (h.gender === 'F') {
-    ctx.moveTo(74, 128); ctx.lineTo(126, 128); ctx.lineTo(142, 185); ctx.lineTo(58, 185); ctx.closePath();
-  } else {
-    if (ctx.roundRect) ctx.roundRect(68, 128, 64, 56, 12); else ctx.rect(68, 128, 64, 56);
-  }
+  if (h.gender === 'F') { ctx.moveTo(74, 128); ctx.lineTo(126, 128); ctx.lineTo(142, 185); ctx.lineTo(58, 185); ctx.closePath(); }
+  else { if (ctx.roundRect) ctx.roundRect(68, 128, 64, 56, 12); else ctx.rect(68, 128, 64, 56); }
   ctx.fill();
   ctx.fillStyle = '#ffd32a'; ctx.fillRect(68, 156, 64, 9);
 
-  ctx.fillStyle = skin;
-  ctx.beginPath(); ctx.arc(100, 86, 42, 0, Math.PI * 2); ctx.fill();
-
-  ctx.fillStyle = hair;
-  ctx.beginPath(); ctx.arc(100, 74, 44, Math.PI * 1.06, Math.PI * 1.94); ctx.fill();
+  ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(100, 86, 42, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(100, 74, 44, Math.PI * 1.06, Math.PI * 1.94); ctx.fill();
   if (style === 'spiky') {
-    for (let i = 0; i < 5; i++) {
-      ctx.beginPath(); ctx.moveTo(64 + i * 16, 48); ctx.lineTo(72 + i * 16, 22); ctx.lineTo(80 + i * 16, 48); ctx.fill();
-    }
+    for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(64 + i * 16, 48); ctx.lineTo(72 + i * 16, 22); ctx.lineTo(80 + i * 16, 48); ctx.fill(); }
   }
-
   [84, 116].forEach(function(ex) {
     ctx.fillStyle = '#1e272e'; ctx.beginPath(); ctx.arc(ex, 92, 6.5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ex - 2, 89, 2.3, 0, Math.PI * 2); ctx.fill();
   });
-  ctx.fillStyle = 'rgba(255, 118, 117, 0.45)';
-  ctx.beginPath(); ctx.ellipse(72, 104, 8, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(128, 104, 8, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#7b241c'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(100, 103, 8, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
 }
 
 function renderPlayerCustomControls() {
   const wrap = document.getElementById('p-custom-controls'); if (!wrap) return;
   let html = '<div class="custom-sec"><div class="custom-sec-title">🧑 피부 색깔</div><div class="custom-opt-row">';
-  SKIN_COLORS.forEach(function(sc) {
-    html += '<div class="c-color-dot' + (pMyCustom.skinColor === sc.id ? ' selected' : '') + '" style="background:' + sc.id + ';" title="' + sc.name + '" onclick="setMyCustom(\'skinColor\',\'' + sc.id + '\')"></div>';
-  });
-  html += '</div></div>';
-
-  html += '<div class="custom-sec"><div class="custom-sec-title">🎨 머리 색깔</div><div class="custom-opt-row">';
-  HAIR_COLORS.forEach(function(hc) {
-    html += '<div class="c-color-dot' + (pMyCustom.hairColor === hc.id ? ' selected' : '') + '" style="background:' + hc.id + ';" title="' + hc.name + '" onclick="setMyCustom(\'hairColor\',\'' + hc.id + '\')"></div>';
-  });
-  html += '</div></div>';
-
-  html += '<div class="custom-sec"><div class="custom-sec-title">💇 헤어스타일</div><div class="custom-opt-row">';
-  HAIR_STYLES.forEach(function(hs) {
-    html += '<button class="c-opt-btn' + (pMyCustom.hairStyle === hs.id ? ' selected' : '') + '" onclick="setMyCustom(\'hairStyle\',\'' + hs.id + '\')">' + hs.name + '</button>';
-  });
-  html += '</div></div>';
-  wrap.innerHTML = html;
+  SKIN_COLORS.forEach(function(sc) { html += '<div class="c-color-dot' + (pMyCustom.skinColor === sc.id ? ' selected' : '') + '" style="background:' + sc.id + ';" onclick="setMyCustom(\'skinColor\',\'' + sc.id + '\')"></div>'; });
+  html += '</div></div><div class="custom-sec"><div class="custom-sec-title">🎨 머리 색깔</div><div class="custom-opt-row">';
+  HAIR_COLORS.forEach(function(hc) { html += '<div class="c-color-dot' + (pMyCustom.hairColor === hc.id ? ' selected' : '') + '" style="background:' + hc.id + ';" onclick="setMyCustom(\'hairColor\',\'' + hc.id + '\')"></div>'; });
+  html += '</div></div><div class="custom-sec"><div class="custom-sec-title">💇 헤어스타일</div><div class="custom-opt-row">';
+  HAIR_STYLES.forEach(function(hs) { html += '<button class="c-opt-btn' + (pMyCustom.hairStyle === hs.id ? ' selected' : '') + '" onclick="setMyCustom(\'hairStyle\',\'' + hs.id + '\')">' + hs.name + '</button>'; });
+  wrap.innerHTML = html + '</div></div>';
 }
 
 function hideAllPlayerPanels() {
@@ -1501,56 +1498,66 @@ function renderPlayerPetCareBox(me) {
   const barEl = document.getElementById('p-pet-care-hp-fill');
   const feedBtn = document.getElementById('p-feed-pet-btn');
   const awkBtn = document.getElementById('p-awaken-pet-btn');
-  if (!titleEl || !awkEl || !barEl || !feedBtn || !awkBtn) return;
+  if (!titleEl) return;
 
   const pet = me && me.petId ? getPetDataById(me.petId) : null;
   if (!pet) {
     titleEl.innerText = '🐾 동행 중인 펫이 없습니다';
     awkEl.innerText = '각성: 없음';
     if (detailEl) detailEl.innerText = '상점에서 펫을 예약하면 쇼케이스에 등장합니다.';
-    barEl.style.width = '0%';
-    feedBtn.disabled = true; feedBtn.innerText = '🍖 먹이 (+10HP)';
-    awkBtn.disabled = true; awkBtn.innerText = '🔮 각성 (40G)';
+    barEl.style.width = '0%'; feedBtn.disabled = true; awkBtn.disabled = true;
     return;
   }
 
-  const maxHp = Math.max(1, me.petMaxHp || pet.maxHp);
-  const curHp = Math.max(0, me.petHp || 0);
-  const pct = Math.max(0, Math.min(100, (curHp / maxHp) * 100));
-  const fCost = pet.feedCost || 10;
-
-  titleEl.innerText = pet.icon + ' ' + pet.name + ' (공격 +' + pet.dmg + ' · 체력 ' + curHp + '/' + maxHp + ')';
+  const maxHp = Math.max(1, me.petMaxHp || pet.maxHp), curHp = Math.max(0, me.petHp || 0), fCost = pet.feedCost || 10;
+  titleEl.innerText = pet.icon + ' ' + pet.name + ' (공격력 +' + pet.dmg + ' · 체력 ' + curHp + '/' + maxHp + ')';
   awkEl.innerText = me.petAwakening ? (me.petAwakening.icon + ' ' + me.petAwakening.name) : '각성: 없음';
   if (detailEl) {
     detailEl.innerText = me.petAwakening
       ? ('각성 효과: ' + me.petAwakening.desc + ' · 먹이 ' + fCost + 'G')
       : ('아직 각성이 없습니다. (40G로 각성 뽑기 가능 · 먹이 ' + fCost + 'G)');
   }
-  barEl.style.width = pct + '%';
-
-  feedBtn.innerText = '🍖 먹이 ' + fCost + 'G (+10HP)';
+  barEl.style.width = Math.max(0, Math.min(100, (curHp / maxHp) * 100)) + '%';
+  feedBtn.innerText = '🍖 먹이 ' + fCost + 'G (+10체력)';
   feedBtn.disabled = (me.gold < fCost || curHp >= maxHp || me.isKO);
   awkBtn.disabled = (me.gold < 40 || curHp <= 0 || me.isKO);
 }
 
-function renderPlayerInventoryBox(me, heroesList) {
-  const grid = document.getElementById('p-inv-grid');
+// ==================== 📋 내 정보 탭 (체력·공격력·방어력·피하기·강한공격·무기속성·보유장비) ====================
+function renderPlayerMyInfoBox(me, heroesList) {
+  const grid = document.getElementById('p-myinfo-grid');
   if (!grid || !me) return;
+
   const wp = me.weaponId ? getWeaponDataById(me.weaponId) : null;
+  const elems = getHeroAttackElements(me).map(function(k){ return getElemMeta(k); });
+  const elemNames = elems.map(function(m){ return m.icon + ' ' + m.name; }).join(' / ');
+  const beatNames = elems.map(function(m){ const b = getElemMeta(m.beats); return b.icon + b.name; }).join(', ');
+  const weakNames = elems.map(function(m){ const w = getElemMeta(m.weakTo); return w.icon + w.name; }).join(', ');
+
+  const defInfo = getHeroDefenseSummary(me);
+  const critChancePct = Math.round((0.14 + (wp ? wp.crit : 0)) * 100);
+  const dodgePct = Math.round(defInfo.dodgeChance * 100);
+  const defText = [];
+  if (defInfo.fixedDef > 0) defText.push('고정 -' + defInfo.fixedDef);
+  if (defInfo.pctDef > 0) defText.push('비율 ' + Math.round(defInfo.pctDef * 100) + '% 감소');
+  if (defText.length === 0) defText.push('방어 장비 없음 (0)');
+
   const accList = (me.accIds || []).map(function(id){ const a = getShopItemById(id); return a ? (a.icon + a.name) : id; });
   const pet = me.petId ? getPetDataById(me.petId) : null;
   const reservedIds = (latestRoomState && latestRoomState.reservedByHero && latestRoomState.reservedByHero[me.idx]) ? latestRoomState.reservedByHero[me.idx] : [];
   const resText = reservedIds.length > 0
     ? reservedIds.map(function(id){ const x = getShopItemById(id); return x ? (x.icon + x.name) : id; }).join(', ')
-    : '예약 없음';
+    : '없음';
   const revMax = isTeamBattleMode() ? 2 : 1;
   const revCnt = getUsedReviveCount(me, heroesList);
 
   grid.innerHTML =
-    '<div class="p-inv-slot">⚔️ 무기: ' + (wp ? (wp.icon + ' ' + wp.name + ' (공격 +' + wp.atk + ')') : '기본 무기') + '</div>' +
-    '<div class="p-inv-slot">🛡️ 장신구: ' + (accList.length > 0 ? accList.join(', ') : '없음') + '</div>' +
-    '<div class="p-inv-slot">🐾 펫: ' + (pet ? (pet.icon + ' ' + pet.name + (me.petAwakening ? (' · ' + me.petAwakening.icon + me.petAwakening.name) : '')) : '없음') + '</div>' +
-    '<div class="p-inv-slot">🕊️ 부활 ' + revCnt + '/' + revMax + ' · 🛍️ 예약: ' + resText + '</div>';
+    '<div class="p-myinfo-card" style="border-color:#2ed573;">❤️ <b>체력 · 보유 골드</b><br>체력: <b style="color:#7bed9f;">' + me.hp + ' / ' + me.maxHp + '</b><br>보유 돈: <b style="color:#fffa65;">' + me.gold + 'G</b> (라운드당 +' + defInfo.goldTurn + 'G)</div>' +
+    '<div class="p-myinfo-card" style="border-color:#ff6b81;">⚔️ <b>공격력 · 강한 공격</b><br>총 공격력: <b style="color:#ff6b81;">' + me.atk + '</b><br>강한 공격 확률: <b>' + critChancePct + '%</b> (' + (defInfo.hasHorns ? '1.75배' : '1.45배') + ')</div>' +
+    '<div class="p-myinfo-card" style="border-color:#70a1ff;">🛡️ <b>방어력 · 피하기</b><br>방어력: <b style="color:#70a1ff;">' + defText.join(' + ') + '</b><br>피하기 확률: <b>' + dodgePct + '%</b>' + (me.hasShield ? ' · <b style="color:#00d2d3;">🔮보호막 켜짐</b>' : '') + '</div>' +
+    '<div class="p-myinfo-card" style="border-color:#ffa502;">🔥 <b>무기 · 속성 상성</b><br>장착 무기: <b>' + (wp ? (wp.icon + ' ' + wp.name) : '기본 맨손') + '</b> (' + elemNames + ')<br><span style="color:#7bed9f;">유리(+20%): ' + beatNames + '</span> · <span style="color:#ff6b81;">불리(-20%): ' + weakNames + '</span></div>' +
+    '<div class="p-myinfo-card" style="border-color:#00d2d3;">🐾 <b>동행 펫 · 각성</b><br>펫: <b>' + (pet ? (pet.icon + ' ' + pet.name + ' (공격 +' + pet.dmg + ' · 체력 ' + (me.petHp || 0) + '/' + (me.petMaxHp || pet.maxHp) + ')') : '없음') + '</b><br>각성: <b>' + (me.petAwakening ? (me.petAwakening.icon + ' ' + me.petAwakening.name) : '없음') + '</b></div>' +
+    '<div class="p-myinfo-card" style="border-color:#a55eea;">🎒 <b>장신구 · 부활 · 예약</b><br>장신구: <b>' + (accList.length > 0 ? accList.join(', ') : '없음') + '</b><br>부활 사용: <b>' + revCnt + '/' + revMax + '회</b> · 예약 스킬: <b>' + resText + '</b></div>';
 }
 
 function playerFeedPet() {
@@ -1579,12 +1586,12 @@ function renderPlayerScreen() {
   badge.innerText = (me.gender === 'F' ? '👧 ' : '👦 ') + me.name + ' (' + me.teamName + ')' + (me.isKO ? ' [기절]' : '');
   badge.style.background = me.isKO ? '#57606f' : me.teamColor;
 
+  const defInfo = getHeroDefenseSummary(me);
   document.getElementById('p-my-hp').innerText = me.isKO ? '💫 기절' : ('❤️ ' + me.hp + '/' + me.maxHp);
   document.getElementById('p-my-atk').innerText = '⚔️ ' + me.atk;
+  const defEl = document.getElementById('p-my-def');
+  if (defEl) defEl.innerText = '🛡️ -' + defInfo.fixedDef + (defInfo.pctDef > 0 ? ('·' + Math.round(defInfo.pctDef * 100) + '%') : '');
   document.getElementById('p-my-gold').innerText = '💰 ' + me.gold + 'G';
-  const revEl = document.getElementById('p-my-revive');
-  const revMax = isTeamBattleMode() ? 2 : 1;
-  if (revEl) revEl.innerText = (isTeamBattleMode() ? '🕊️ 부활 ' : '✨ 자가부활 ') + getUsedReviveCount(me, heroes) + '/' + revMax;
   const eList = getHeroAttackElements(me).map(function(k){ const m = getElemMeta(k); return m.icon + m.name; });
   document.getElementById('p-my-elem').innerText = eList.join('·');
 
@@ -1592,12 +1599,13 @@ function renderPlayerScreen() {
   if (stBar) stBar.innerHTML = buildStatusBadgesHtml(me, heroes);
 
   renderPlayerPetCareBox(me);
-  renderPlayerInventoryBox(me, heroes);
+  renderPlayerMyInfoBox(me, heroes);
 
   const phase = latestRoomState.phase;
   hideAllPlayerPanels();
 
   if (phase === 'split8_showcase') {
+    stopDiceChargeTimers();
     const wp = document.getElementById('p-wait-panel'); wp.style.display = 'block';
     document.getElementById('p-wait-icon').innerText = '🌟';
     document.getElementById('p-wait-title').innerText = '3D 쇼케이스 진행 중';
@@ -1605,12 +1613,12 @@ function renderPlayerScreen() {
     return;
   }
 
-  if (phase === 'event' && latestRoomState.activeEvent) { renderPlayerEventPanel(me, latestRoomState.activeEvent, heroes); return; }
+  if (phase === 'event' && latestRoomState.activeEvent) { stopDiceChargeTimers(); renderPlayerEventPanel(me, latestRoomState.activeEvent, heroes); return; }
 
   if (phase === 'steal_buzzer' && latestRoomState.stealState) {
+    stopDiceChargeTimers();
     const st = latestRoomState.stealState;
-    const excluded = st.excludedHeroIdxs || [];
-    const isExcluded = (excluded.indexOf(myHeroIdx) !== -1);
+    const isExcluded = ((st.excludedHeroIdxs || []).indexOf(myHeroIdx) !== -1);
     const isFailedOrigin = isTeamBattleMode() ? (me.teamIdx === st.failedTeamIdx) : (myHeroIdx === st.failedHeroIdx);
     if (!isFailedOrigin && !me.isKO && !isExcluded) {
       document.getElementById('p-buzzer-panel').style.display = 'block';
@@ -1627,6 +1635,7 @@ function renderPlayerScreen() {
   }
 
   if (phase === 'turn_ult' && isMyTurn) {
+    stopDiceChargeTimers();
     document.getElementById('p-ult-panel').style.display = 'block';
     const subTag = (me.isKO && actingHero.idx !== me.idx) ? (' [' + actingHero.name + ' 대신 진행]') : '';
     document.getElementById('p-ult-title').innerText = '🌟 내 차례!' + subTag;
@@ -1647,9 +1656,15 @@ function renderPlayerScreen() {
         document.getElementById('p-dice-gauge-needle').style.left = '0%';
         rollBtn.innerText = '🎲 꾹 눌러서 눈금 맞추기';
       }
-    } else { rollBtn.disabled = true; rollBtn.innerText = '🎲 주사위 굴리는 중'; }
+    } else {
+      stopDiceChargeTimers();
+      rollBtn.disabled = true;
+      rollBtn.innerText = '🎲 주사위 굴리는 중';
+    }
     return;
   }
+
+  stopDiceChargeTimers();
 
   if (phase === 'player_deploy' && isMyTurn) {
     const rolled = latestRoomState.rolledDiceVal || 1;
@@ -1673,41 +1688,64 @@ function renderPlayerScreen() {
   document.getElementById('p-wait-sub').innerText = '';
 }
 
+// ==================== 멈춤 없는 주사위 게이지 (requestAnimationFrame + 10초 안전 해제) ====================
 function startDicePowerCharge(ev) {
   if (ev) ev.preventDefault();
   if (!latestRoomState || latestRoomState.phase !== 'player_dice' || pDiceCharging) return;
   const key = latestRoomState.roundNumber + '_' + myHeroIdx;
   if (pDiceSentKey === key) return;
 
-  pDiceCharging = true; pDicePos = 5; pDiceDir = 1;
-  const btn = document.getElementById('p-roll-dice-btn');
-  btn.classList.add('charging'); btn.innerText = '🔥 노란 눈금에서 손을 떼세요!';
+  stopDiceChargeTimers();
+  pDiceCharging = true;
+  pDicePos = 5;
+  pDiceDir = 1;
+  pDiceLastTs = performance.now();
 
-  pDiceTimer = setInterval(function() {
-    pDicePos += pDiceDir * 5.8;
+  const btn = document.getElementById('p-roll-dice-btn');
+  if (btn) { btn.classList.add('charging'); btn.innerText = '🔥 노란 눈금에서 손을 떼세요!'; }
+
+  function stepGauge(nowTs) {
+    if (!pDiceCharging) return;
+    const dt = Math.min(80, Math.max(8, nowTs - pDiceLastTs));
+    pDiceLastTs = nowTs;
+    pDicePos += pDiceDir * (dt * 0.24);
     if (pDicePos >= 98) { pDicePos = 98; pDiceDir = -1; }
     else if (pDicePos <= 2) { pDicePos = 2; pDiceDir = 1; }
-    document.getElementById('p-dice-gauge-fill').style.width = Math.round(pDicePos) + '%';
-    document.getElementById('p-dice-gauge-needle').style.left = Math.round(pDicePos) + '%';
-  }, 24);
+    const fill = document.getElementById('p-dice-gauge-fill');
+    const needle = document.getElementById('p-dice-gauge-needle');
+    if (fill) fill.style.width = Math.round(pDicePos) + '%';
+    if (needle) needle.style.left = Math.round(pDicePos) + '%';
+    pDiceRafId = requestAnimationFrame(stepGauge);
+  }
+  pDiceRafId = requestAnimationFrame(stepGauge);
+
+  pDiceSafetyTimer = setTimeout(function() {
+    if (pDiceCharging) releaseDicePowerCharge(null);
+  }, 10000);
 }
 
 function releaseDicePowerCharge(ev) {
   if (ev) ev.preventDefault();
   if (!pDiceCharging) return;
-  pDiceCharging = false;
-  if (pDiceTimer) { clearInterval(pDiceTimer); pDiceTimer = null; }
+  const capturedPos = pDicePos;
+  stopDiceChargeTimers();
 
-  const isGolden = (pDicePos >= 74 && pDicePos <= 84);
+  if (!latestRoomState || latestRoomState.phase !== 'player_dice') return;
+  const isGolden = (capturedPos >= 74 && capturedPos <= 84);
   const btn = document.getElementById('p-roll-dice-btn');
-  btn.classList.remove('charging'); btn.disabled = true;
-  btn.innerText = isGolden ? '✨ 황금 눈금 성공!' : '🎲 주사위 발사!';
+  if (btn) {
+    btn.classList.remove('charging');
+    btn.disabled = true;
+    btn.innerText = isGolden ? '✨ 황금 눈금 성공!' : '🎲 주사위 발사!';
+  }
   pDiceSentKey = latestRoomState.roundNumber + '_' + myHeroIdx;
 
-  fbDb.ref('rooms/' + roomCode + '/action').set({
-    id: Date.now() + '_' + Math.random(), heroIdx: myHeroIdx, type: 'dice_throw',
-    power: Math.max(0.2, Math.min(1.0, pDicePos / 100)), isGolden: isGolden
-  });
+  if (fbDb && roomCode) {
+    fbDb.ref('rooms/' + roomCode + '/action').set({
+      id: Date.now() + '_' + Math.random(), heroIdx: myHeroIdx, type: 'dice_throw',
+      power: Math.max(0.2, Math.min(1.0, capturedPos / 100)), isGolden: isGolden
+    });
+  }
 }
 
 function playerAdjStat(kind, delta) {
@@ -1720,6 +1758,7 @@ function playerAdjStat(kind, delta) {
   renderPlayerDeployUI(actingHero, latestRoomState.heroes, latestRoomState.rolledDiceVal || 1);
 }
 
+// ==================== 상대 선택 카드: 유불리 + 적 방어력 반영 총 실제 피해(나 + 펫) 표시 ====================
 function renderPlayerDeployUI(actingHero, heroes, rolled) {
   const rem = pStatTotal - (pStatHp + pStatAtk + pStatGold);
   const sameSyn = hasSameWeaponSynergy(actingHero, heroes);
@@ -1735,24 +1774,25 @@ function renderPlayerDeployUI(actingHero, heroes, rolled) {
   const grid = document.getElementById('p-target-grid'); grid.innerHTML = '';
   heroes.forEach(function(h) {
     if (!isEnemyHero(actingHero, h) || h.isKO) return;
-    const best = pickBestElementForTarget(actingHero, h);
-    const em = getElemMeta(best.elem);
+    const calc = computeExpectedAttackBreakdown(actingHero, h, pStatAtk, heroes);
+    const em = calc.elem;
     const tWp = h.weaponId ? getWeaponDataById(h.weaponId) : null;
     const tWpName = tWp ? (tWp.icon + tWp.name) : '기본무기';
-    const tElems = getHeroAttackElements(h).map(function(k){ const m = getElemMeta(k); return m.icon + m.name; }).join('·');
 
     let advText = '상성 보통 (×1.0)';
     let advCol = '#57606f';
-    if (best.mult > 1.0) { advText = em.icon + em.name + ' 상성 유리 (+20%)'; advCol = '#218c53'; }
-    else if (best.mult < 1.0) { advText = em.icon + em.name + ' 상성 불리 (-20%)'; advCol = '#c0392b'; }
+    if (calc.elemMult > 1.0) { advText = '👍 ' + em.icon + em.name + ' 유리 (+20%)'; advCol = '#218c53'; }
+    else if (calc.elemMult < 1.0) { advText = '👎 ' + em.icon + em.name + ' 불리 (-20%)'; advCol = '#c0392b'; }
 
-    const stSummary = (h.statuses || []).map(function(s){
-      if (s.type === 'burn') return '🔥화상 ' + s.value;
-      if (s.type === 'chill') return '💧동상 -' + s.value;
-      if (s.type === 'shock') return '⚡감전 +' + s.value + '%';
-      if (s.type === 'crush') return '🪨강타 +' + s.value;
-      return '';
-    }).filter(Boolean).join(' ');
+    const defNote = (calc.targetFixedDef > 0 || calc.targetPctDef > 0)
+      ? ('방어 -' + calc.targetFixedDef + (calc.targetPctDef > 0 ? ('·' + calc.targetPctDef + '%') : ''))
+      : '방어 없음';
+
+    const dmgDetail = calc.targetShield
+      ? '<span style="color:#0097e6;">🔮 보호막 켜짐 (1회 막힘)</span>'
+      : (calc.petDmg > 0
+          ? ('💥 총 <b>' + calc.totalNormalDmg + '</b> 피해 (나 ' + calc.heroNormalDmg + ' + 펫 ' + calc.petDmg + ' · 강한공격 ' + calc.totalCritDmg + ')')
+          : ('💥 총 <b>' + calc.heroNormalDmg + '</b> 피해 (강한공격 ' + calc.heroCritDmg + ')'));
 
     const btn = document.createElement('button');
     btn.className = 'p-target-btn' + (pTargetHeroIdx === h.idx ? ' active-p-target' : '');
@@ -1760,9 +1800,9 @@ function renderPlayerDeployUI(actingHero, heroes, rolled) {
     btn.onclick = function() { pTargetHeroIdx = h.idx; renderPlayerDeployUI(actingHero, heroes, rolled); };
     btn.innerHTML =
       '<div style="color:' + h.teamColor + '; font-size:18px;">' + (h.gender === 'F' ? '👧' : '👦') + ' ' + h.name + '</div>' +
-      '<div style="font-size:12.5px; color:#2f3542; font-family:\'Nanum Gothic\',sans-serif; font-weight:800;">❤️ ' + h.hp + '/' + h.maxHp + ' · ' + tWpName + ' (' + tElems + ')</div>' +
-      (stSummary ? ('<div style="font-size:12px; color:#d35400; font-family:\'Nanum Gothic\',sans-serif; font-weight:800;">' + stSummary + '</div>') : '') +
-      '<div style="font-size:12.5px; color:' + advCol + '; font-family:\'Nanum Gothic\',sans-serif; font-weight:800;">' + advText + '</div>';
+      '<div style="font-size:12px; color:#2f3542; font-family:\'Nanum Gothic\',sans-serif; font-weight:800;">❤️ ' + h.hp + '/' + h.maxHp + ' · ' + tWpName + ' · ' + defNote + '</div>' +
+      '<div style="font-size:12.5px; color:' + advCol + '; font-family:\'Nanum Gothic\',sans-serif; font-weight:800;">' + advText + '</div>' +
+      '<div style="font-size:12.5px; color:#d63031; font-family:\'Nanum Gothic\',sans-serif; font-weight:800; background:#fff5f5; padding:3px 6px; border-radius:8px; width:100%;">' + dmgDetail + '</div>';
     grid.appendChild(btn);
   });
   document.getElementById('p-exec-btn').disabled = (rem !== 0 || pTargetHeroIdx === null);
@@ -1779,22 +1819,21 @@ function playerSubmitTurn() {
 function playerSendUltimate(skillType) { fbDb.ref('rooms/' + roomCode + '/action').set({ id: Date.now() + '_' + Math.random(), heroIdx: myHeroIdx, type: 'use_ult', skillType: skillType }); }
 function playerSkipUltimate() { document.getElementById('p-start-quiz-btn').disabled = true; fbDb.ref('rooms/' + roomCode + '/action').set({ id: Date.now() + '_' + Math.random(), heroIdx: myHeroIdx, type: 'skip_ult' }); }
 
-// ==================== 4개 탭 예약 상점 (4인 개인전 시 팀원 부활 숨김) ====================
+// ==================== 4개 탭 예약 상점 ====================
 function updateShopGuideText() {
   const g = document.getElementById('p-shop-guide');
   if (!g) return;
   if (pShopTab === 'weapon') {
     g.innerHTML =
-      '<b>⚔️ 속성 안내</b> · 상성: 🔥불 → 🪨대지 → ⚡번개 → 💧물 → 🔥불 (+20% / -20%) · 같은 티어는 가격 동일<br>' +
-      '<b>1티어(45G):</b> 기본 무기 · <b>2티어(105G) / 3티어(195G):</b> 🔥<b>화상</b> · 💧<b>동상</b> · ⚡<b>감전</b> · 🪨<b>강타</b>';
+      '<b>⚔️ 속성 상성 안내:</b> 🔥불 → 🪨대지 → ⚡번개 → 💧물 → 🔥불 (유리하면 +20% 더 강함 / 불리하면 -20% 약함)';
   } else if (pShopTab === 'acc') {
-    g.innerHTML = '<b>🛡️ 장신구 안내:</b> 회피·고정 방어·퍼센트 방어·라운드 골드·치명타 장신구입니다. (쇼케이스에 반영)';
+    g.innerHTML = '<b>🛡️ 장신구 안내:</b> 피하기 확률·방어력·라운드 보너스 돈을 올려줍니다. (쇼케이스에 반영)';
   } else if (pShopTab === 'item') {
     g.innerHTML = isTeamBattleMode()
-      ? '<b>🧪 아이템 안내:</b> 물약·보호막·부활은 즉시 적용되며, 번개·독안개·운석·소매치기는 미니게임 뒤 몰아 발동합니다.'
-      : '<b>🧪 아이템 안내 (4인 개인전):</b> 자가 부활(1회)·물약·보호막은 즉시 적용되며, 공격·소매치기는 미니게임 뒤 몰아 발동합니다.';
+      ? '<b>🧪 아이템 안내:</b> 회복약·보호막·부활은 즉시 사용되며, 공격 스킬·소매치기는 미니게임 뒤 몰아 발동합니다.'
+      : '<b>🧪 아이템 안내 (4인 개인전):</b> 혼자 부활(1회)·회복약·보호막은 즉시 사용되며, 공격·소매치기는 미니게임 뒤 몰아 발동합니다.';
   } else {
-    g.innerHTML = '<b>🐾 펫 안내:</b> 전장에서 함께 공격하며, 새 펫이나 각성은 쇼케이스에 반영됩니다.';
+    g.innerHTML = '<b>🐾 펫 안내:</b> 전장에서 함께 고유 기술로 공격하며, 새 펫이나 각성은 쇼케이스에 반영됩니다.';
   }
 }
 
@@ -1841,12 +1880,10 @@ function renderPlayerShopList() {
     let disabled = (me.gold < it.cost), note = '';
     if (it.id !== 'i_self_revive' && me.isKO) { disabled = true; note = '(기절)'; }
     if (it.id === 'i_self_revive' && (!me.isKO || !canUseSelfRevive(me, heroes))) {
-      disabled = true;
-      note = !me.isKO ? '(기절 아님)' : '(횟수소진)';
+      disabled = true; note = !me.isKO ? '(기절 아님)' : '(횟수소진)';
     }
     if (it.id === 'i_revive' && (!teammate || !teammate.isKO || !canUseTeamRevive(me, heroes))) {
-      disabled = true;
-      note = !canUseTeamRevive(me, heroes) ? '(횟수소진)' : '(기절팀원없음)';
+      disabled = true; note = !canUseTeamRevive(me, heroes) ? '(횟수소진)' : '(기절팀원없음)';
     }
     if (it.tab === 'weapon' && me.weaponId === it.id) { disabled = true; note = '(장착중)'; }
     if (it.tab === 'acc' && me.accIds && me.accIds.indexOf(it.id) !== -1) { disabled = true; note = '(보유중)'; }
@@ -1871,7 +1908,7 @@ function confirmBuyShopItem(itemId, targetHeroIdx) {
   closePlayerShopModal();
 }
 
-// ==================== 오답 버저 & 미니게임 태블릿 (타자판 유지 · 참참참 · 다른그림찾기) ====================
+// ==================== 오답 버저 & 미니게임 태블릿 (반응속도 제거 · 다른그림찾기 강화) ====================
 function moveBuzzerRandomly() { const b = document.getElementById('p-buzzer-btn'); if (!b) return; b.style.top = (8 + Math.floor(Math.random() * 68)) + '%'; b.style.left = (6 + Math.floor(Math.random() * 52)) + '%'; }
 function startBuzzerJump() { if (pBuzzerInterval) return; moveBuzzerRandomly(); pBuzzerInterval = setInterval(moveBuzzerRandomly, 720); }
 function stopBuzzerJump() { if (pBuzzerInterval) { clearInterval(pBuzzerInterval); pBuzzerInterval = null; } }
@@ -1892,16 +1929,8 @@ function renderPlayerEventPanel(me, ev, heroes) {
     body.innerHTML = '';
   }
 
-  if (ev.stage === 'ready') {
-    body.innerHTML = '<div style="padding:18px; font-size:20px; color:#d35400;">[경기 시작]을 기다리는 중입니다.</div>';
-    msg.style.display = 'none';
-    return;
-  }
-  if (ev.stage === 'revealed') {
-    body.innerHTML = ''; msg.style.display = 'block';
-    const r = ev.resultsMap && ev.resultsMap[myHeroIdx];
-    msg.innerText = r ? r : '결과가 발표되었습니다.'; return;
-  }
+  if (ev.stage === 'ready') { body.innerHTML = '<div style="padding:18px; font-size:20px; color:#d35400;">[경기 시작]을 기다리는 중입니다.</div>'; msg.style.display = 'none'; return; }
+  if (ev.stage === 'revealed') { body.innerHTML = ''; msg.style.display = 'block'; msg.innerText = (ev.resultsMap && ev.resultsMap[myHeroIdx]) || '결과가 발표되었습니다.'; return; }
 
   if (ev.gameType === 'speed_short') {
     if (pEvState.submitted) { body.innerHTML = ''; msg.style.display = 'block'; msg.innerText = '제출 완료!'; return; }
@@ -1914,10 +1943,7 @@ function renderPlayerEventPanel(me, ev, heroes) {
         '<div class="speed-short-warn">띄어쓰기까지 정확히 입력하세요. (오답·미제출 -20G)</div>' +
         '<input id="p-short-ans-input" class="speed-short-input" type="text" autocomplete="off" placeholder="정답 입력">' +
         '<button class="p-exec-btn" onclick="submitSpeedShortAnswer()">📤 정답 제출</button>';
-      setTimeout(function() {
-        const inp = document.getElementById('p-short-ans-input');
-        if (inp) inp.focus();
-      }, 60);
+      setTimeout(function() { const inp = document.getElementById('p-short-ans-input'); if (inp) inp.focus(); }, 60);
     }
     return;
   }
@@ -1947,10 +1973,10 @@ function renderPlayerEventPanel(me, ev, heroes) {
     const heavyReady = (((myDuel.atkCount || 0) + 1) % 3 === 0);
     body.innerHTML =
       '<div style="font-size:19px; margin:6px 0; color:#1e3799;">내 결투 체력: <b>❤️ ' + myDuel.hp + ' / 100</b> · 남은 시간: <b style="color:#c0392b;">' + (ev.timeLeft || 22) + '초</b></div>' +
-      (incoming ? '<div class="duel-warn-box">⚠️ 공격 접근 중! 회피(쿨 3초) 또는 반격!</div>' : '') +
+      (incoming ? '<div class="duel-warn-box">⚠️ 공격 접근 중! 피하기(쿨 3초) 또는 반격!</div>' : '') +
       '<div class="duel-btn-row">' +
-        '<button class="duel-atk-btn" onclick="sendDuelAction(\'attack\')">' + (heavyReady ? '💥 강공!' : '⚔️ 공격!') + '</button>' +
-        '<button class="duel-dodge-btn"' + (dodgeCdLeft > 0 ? ' disabled' : '') + ' onclick="sendDuelAction(\'dodge\')">' + (dodgeCdLeft > 0 ? ('⏳ 회피 ' + dodgeCdLeft + '초') : '🛡️ 회피!') + '</button>' +
+        '<button class="duel-atk-btn" onclick="sendDuelAction(\'attack\')">' + (heavyReady ? '💥 강한 공격!' : '⚔️ 공격!') + '</button>' +
+        '<button class="duel-dodge-btn"' + (dodgeCdLeft > 0 ? ' disabled' : '') + ' onclick="sendDuelAction(\'dodge\')">' + (dodgeCdLeft > 0 ? ('⏳ 피하기 ' + dodgeCdLeft + '초') : '🛡️ 피하기!') + '</button>' +
       '</div>';
     return;
   }
@@ -1976,51 +2002,28 @@ function renderPlayerEventPanel(me, ev, heroes) {
         '<button class="p-ult-btn" style="font-size:22px;" onclick="submitMiniSub(2,\'👉 오른쪽\')">👉<br>오른쪽</button>' +
       '</div>';
   } else if (ev.gameType === 'math_speed') { if (pEvState.mathList.length === 0) { pEvState.mathStart = Date.now(); pEvState.mathList = buildMathQs(); } renderMathMiniUI(); }
-  else if (ev.gameType === 'reaction') {
-    const goFlag = Boolean(ev.reactGo);
-    const goTsVal = ev.reactGoTs || 0;
-    body.innerHTML = '<button class="p-big-dice-btn" style="background:' + (goFlag ? '#2ed573' : '#e84118') + ';" onclick="playerTapReact(' + goFlag + ',' + goTsVal + ')">' + (goFlag ? '🟢 지금 터치!' : '🔴 초록불 대기') + '</button>';
-  }
 }
 
 function submitSpotDiffPick(pickedIdx, startTs) {
   if (!latestRoomState || !latestRoomState.activeEvent) return;
   const sec = Math.max(0.12, Number(((Date.now() - (startTs || Date.now())) / 1000).toFixed(2)));
   pEvState.submitted = true;
-  fbDb.ref('rooms/' + roomCode + '/eventSubs/' + latestRoomState.activeEvent.id + '/' + myHeroIdx).set({
-    val: pickedIdx, sec: sec, label: pickedIdx + '번 (' + sec + '초)', ts: Date.now()
-  });
+  fbDb.ref('rooms/' + roomCode + '/eventSubs/' + latestRoomState.activeEvent.id + '/' + myHeroIdx).set({ val: pickedIdx, sec: sec, label: pickedIdx + '번 (' + sec + '초)', ts: Date.now() });
   renderPlayerScreen();
 }
 
 function submitSpeedShortAnswer() {
   if (!latestRoomState || !latestRoomState.activeEvent) return;
-  const inp = document.getElementById('p-short-ans-input');
-  const typed = inp ? inp.value : '';
-  const startTs = latestRoomState.activeEvent.startedAt || Date.now();
-  const elapsedSec = Math.max(0.1, Number(((Date.now() - startTs) / 1000).toFixed(2)));
+  const inp = document.getElementById('p-short-ans-input'), typed = inp ? inp.value : '';
+  const elapsedSec = Math.max(0.1, Number(((Date.now() - (latestRoomState.activeEvent.startedAt || Date.now())) / 1000).toFixed(2)));
   pEvState.submitted = true;
-  fbDb.ref('rooms/' + roomCode + '/eventSubs/' + latestRoomState.activeEvent.id + '/' + myHeroIdx).set({
-    typed: typed, elapsedSec: elapsedSec,
-    label: typed ? ('"' + typed + '" (' + elapsedSec + '초)') : ('미입력 (' + elapsedSec + '초)'), ts: Date.now()
-  });
+  fbDb.ref('rooms/' + roomCode + '/eventSubs/' + latestRoomState.activeEvent.id + '/' + myHeroIdx).set({ typed: typed, elapsedSec: elapsedSec, label: typed ? ('"' + typed + '" (' + elapsedSec + '초)') : ('미입력 (' + elapsedSec + '초)'), ts: Date.now() });
   renderPlayerScreen();
 }
 
-function sendDuelAction(kind) { if (!latestRoomState || !latestRoomState.activeEvent) return; fbDb.ref('rooms/' + roomCode + '/duelActions').push({ eventId: latestRoomState.activeEvent.id, heroIdx: myHeroIdx, kind: kind, ts: Date.now() }); }
+function sendDuelAction(kind) { if (latestRoomState && latestRoomState.activeEvent) fbDb.ref('rooms/' + roomCode + '/duelActions').push({ eventId: latestRoomState.activeEvent.id, heroIdx: myHeroIdx, kind: kind, ts: Date.now() }); }
 function submitMiniSub(val, label) { pEvState.submitted = true; fbDb.ref('rooms/' + roomCode + '/eventSubs/' + latestRoomState.activeEvent.id + '/' + myHeroIdx).set({ val: val, label: label, ts: Date.now() }); renderPlayerScreen(); }
 function playerTapTug() { pEvState.clicks++; const el = document.getElementById('p-tug-cnt'); if (el) el.innerText = pEvState.clicks; fbDb.ref('rooms/' + roomCode + '/eventSubs/' + latestRoomState.activeEvent.id + '/' + myHeroIdx).set({ val: pEvState.clicks, label: pEvState.clicks + '회', ts: Date.now() }); }
-
-function playerTapReact(isGo, goTs) {
-  if (!isGo || !goTs) {
-    submitMiniSub(99999, '부정 출발');
-    return;
-  }
-  const rawMs = Date.now() - goTs;
-  const jitterMs = Math.floor(Math.random() * 14);
-  const finalMs = Math.max(85, rawMs + jitterMs);
-  submitMiniSub(finalMs, (finalMs / 1000).toFixed(3) + '초');
-}
 
 function buildMathQs() {
   const arr = [];
@@ -2052,7 +2055,7 @@ window.addEventListener('DOMContentLoaded', initFirebaseUrlOnLoad);
 </script>
 <!-- ==================== [히어로 배틀 6부작 중 2부 끝! 바로 아래 줄에 3부 코드를 이어 붙여넣으세요] ==================== -->
 <script>
-// ==================== 3부 스크립트: 효과음 · 3D 주사위 · 12무기/캐릭터/10펫/각성 3D · 펫 동행 공격 · 코인/충격파/낙뢰 · 독립 3D 쇼케이스 ====================
+// ==================== 3부 스크립트: 효과음 · 3D 주사위 · 용브레스/10동물별모션 · 곰리모델링 · 거대타이탄 · 운석/독안개/코인 · 3D쇼케이스 ====================
 let audioCtx = null, noiseBuffer = null;
 
 function initAudio() {
@@ -2108,7 +2111,7 @@ function playSFX(kind) {
   else if (kind === 'attack') { playTone(150, 'sine', 0.42, 0, 0.6, 30); playNoiseBurst(0.36, 0, 0.48, 'lowpass', 1300, 110); }
   else if (kind === 'critical') { playNoiseBurst(0.55, 0, 0.68, 'lowpass', 2000, 75); playTone(175, 'sawtooth', 0.55, 0, 0.55, 28); [587, 880, 1174, 1568].forEach(function(n, i){ playTone(n, 'triangle', 0.26, i * 0.04, 0.26); }); }
   else if (kind === 'lightning') { playNoiseBurst(0.72, 0, 0.65, 'highpass', 2400, 420); playTone(110, 'sawtooth', 0.58, 0.04, 0.48, 28); }
-  else if (kind === 'breath') { playNoiseBurst(0.62, 0, 0.56, 'bandpass', 1500, 280); playTone(135, 'sawtooth', 0.48, 0, 0.4, 48); }
+  else if (kind === 'breath') { playNoiseBurst(0.72, 0, 0.65, 'bandpass', 1700, 260); playTone(125, 'sawtooth', 0.55, 0, 0.48, 42); }
   else if (kind === 'flee') { playTone(620, 'triangle', 0.16, 0, 0.28, 240); playTone(420, 'sine', 0.22, 0.12, 0.24, 150); }
   else if (kind === 'shop') [880, 1174, 1568].forEach(function(n, i){ playTone(n, 'sine', 0.18, i * 0.05, 0.22); });
   else if (kind === 'ult') [440, 554, 659, 880, 1108, 1318].forEach(function(n, i){ playTone(n, 'triangle', 0.24, i * 0.05, 0.26); });
@@ -2116,13 +2119,13 @@ function playSFX(kind) {
   else if (kind === 'win') [523, 659, 784, 1046, 784, 1046].forEach(function(n, i){ playTone(n, 'triangle', 0.26, i * 0.11, 0.3); });
 }
 
-// ==================== Three.js 3D 월드 & 둥근 3D 주사위 ====================
+// ==================== Three.js 3D 월드 & 장기 플레이 메모리 정리 ====================
 let scene = null, camera = null, renderer = null, controls = null;
 let mapEnvGroup = null, hemiLight3D = null, dirLight3D = null;
 let activeHeroes = [];
 let heroes3D = {};
 let activeDice3D = null;
-let particles3D = [], lightningBolts = [], sparkleRings = [], shockwaveRings = [], coinTrails3D = [];
+let particles3D = [], lightningBolts = [], sparkleRings = [], shockwaveRings = [], coinTrails3D = [], breathBeams3D = [], meteorRocks3D = [];
 let screenShakeTime = 0;
 
 let camFocusPos = new THREE.Vector3(0, 54, 64);
@@ -2138,6 +2141,30 @@ let duel4Anims = {};
 let split8Active3D = false;
 let split8MiniViewers = [];
 let split8StartTime = 0;
+
+function disposeSceneTree(rootObj) {
+  if (!rootObj || !rootObj.traverse) return;
+  rootObj.traverse(function(node) {
+    if (node.geometry && typeof node.geometry.dispose === 'function') node.geometry.dispose();
+    if (node.material) {
+      const mats = Array.isArray(node.material) ? node.material : [node.material];
+      mats.forEach(function(m) {
+        if (m.map && typeof m.map.dispose === 'function') m.map.dispose();
+        if (typeof m.dispose === 'function') m.dispose();
+      });
+    }
+  });
+}
+
+function capFxArray(arr, maxLen) {
+  while (arr.length > maxLen) {
+    const old = arr.shift();
+    if (old && old.mesh && scene) {
+      scene.remove(old.mesh);
+      disposeSceneTree(old.mesh);
+    }
+  }
+}
 
 const diceFaceTexNormal = {}, diceFaceTexGold = {};
 
@@ -2217,7 +2244,7 @@ function getFlatQuatForFace(num, curQuat) {
 
 function launch3DDiceRoll(power, isGolden, onDone) {
   if (!scene) { if (onDone) onDone(1 + Math.floor(Math.random() * 6)); return; }
-  if (activeDice3D && activeDice3D.mesh) { scene.remove(activeDice3D.mesh); activeDice3D = null; }
+  if (activeDice3D && activeDice3D.mesh) { scene.remove(activeDice3D.mesh); disposeSceneTree(activeDice3D.mesh); activeDice3D = null; }
 
   const p = Math.max(0.2, Math.min(1.0, power || 0.5)), size = 7.2;
   const mesh = createRoundedDiceMesh(size, Boolean(isGolden));
@@ -2285,7 +2312,7 @@ function update3DDicePhysics() {
       d.phase = 'show'; d.settleFrames = 0;
       playSFX(d.isGolden ? 'golden' : 'correct');
       spawnSparkleRing(new THREE.Vector3(m.position.x, 0.5, m.position.z));
-      spawn3DExplosion(new THREE.Vector3(m.position.x, 4, m.position.z), d.isGolden ? 0xfffa65 : 0x70a1ff, 26, 0.9);
+      spawn3DExplosion(new THREE.Vector3(m.position.x, 4, m.position.z), d.isGolden ? 0xfffa65 : 0x70a1ff, 22, 0.9);
       const bn = document.getElementById('dice-result-banner');
       if (bn) { bn.className = d.isGolden ? 'golden-dice' : ''; bn.innerText = (d.isGolden ? '✨ 황금 주사위: ' : '🎲 주사위: ') + d.finalNum; bn.style.display = 'block'; }
     }
@@ -2293,7 +2320,7 @@ function update3DDicePhysics() {
     d.settleFrames++; m.position.y = floorY;
     if (d.settleFrames >= 54) {
       const bn = document.getElementById('dice-result-banner'); if (bn) bn.style.display = 'none';
-      scene.remove(m); const cb = d.onDone, num = d.finalNum; activeDice3D = null;
+      scene.remove(m); disposeSceneTree(m); const cb = d.onDone, num = d.finalNum; activeDice3D = null;
       resetCameraView(); if (cb) cb(num);
     }
   }
@@ -2334,7 +2361,11 @@ function init3DWorld() {
 
 function buildMapEnvironment(theme) {
   if (!scene || !mapEnvGroup) return;
-  while (mapEnvGroup.children.length > 0) mapEnvGroup.remove(mapEnvGroup.children[0]);
+  while (mapEnvGroup.children.length > 0) {
+    const ch = mapEnvGroup.children[0];
+    mapEnvGroup.remove(ch);
+    disposeSceneTree(ch);
+  }
   const th = theme || 'forest';
   const bgCol = th === 'desert' ? 0x523418 : (th === 'ocean' ? 0x062c43 : (th === 'space' ? 0x070714 : 0x162436));
   const floorCol = th === 'desert' ? 0xd9a05b : (th === 'ocean' ? 0x1a5c73 : (th === 'space' ? 0x2c2c44 : 0x3d8259));
@@ -2447,8 +2478,8 @@ function duel4DashAttack3D(atkIdx, targetIdx, isHeavy) {
   const aPos = duel4ArenaPosMap[atkIdx], tPos = duel4ArenaPosMap[targetIdx]; if (!aPos || !tPos) return;
   duel4Anims[atkIdx] = { type: 'dash', start: aPos.clone(), goal: new THREE.Vector3().lerpVectors(aPos, tPos, 0.55), timer: 0, isHeavy: Boolean(isHeavy) };
   duel4Anims[targetIdx] = { type: 'hit', base: tPos.clone(), timer: 0 };
-  if (isHeavy && typeof spawnShockwaveRing === 'function') spawnShockwaveRing(tPos, 0xff4757);
-  spawn3DExplosion(new THREE.Vector3(tPos.x, 3.0, tPos.z), isHeavy ? 0xff4757 : 0xfffa65, isHeavy ? 28 : 16, 1.0);
+  if (isHeavy) spawnShockwaveRing(tPos, 0xff4757);
+  spawn3DExplosion(new THREE.Vector3(tPos.x, 3.0, tPos.z), isHeavy ? 0xff4757 : 0xfffa65, isHeavy ? 24 : 14, 1.0);
 }
 
 function duel4DodgeAnim3D(heroIdx) {
@@ -2488,7 +2519,7 @@ function updateDuel4Arena3D(timeLeftSec) {
 
 function cleanupDuel4Arena3D() {
   duel4Active3D = false; duel4Anims = {};
-  if (duel4GasRingMesh && scene) { scene.remove(duel4GasRingMesh); duel4GasRingMesh = null; }
+  if (duel4GasRingMesh && scene) { scene.remove(duel4GasRingMesh); disposeSceneTree(duel4GasRingMesh); duel4GasRingMesh = null; }
   Object.keys(duel4SavedPositions).forEach(function(k) {
     const hIdx = Number(k), o = heroes3D[hIdx];
     if (o && o.root) { o.root.position.copy(duel4SavedPositions[hIdx]); o.root.lookAt(0, 0, 0); if (o.hudSprite) o.hudSprite.visible = true; }
@@ -2524,10 +2555,11 @@ function updateHeroHudSprite(h, isFirstPlace) {
   ctx.fillRect(28, 58, 304 * pct, 26);
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.strokeRect(28, 58, 304, 26);
   ctx.font = 'bold 20px "Nanum Gothic", sans-serif'; ctx.fillStyle = '#ffffff';
-  ctx.fillText('HP ' + h.hp + ' / ' + h.maxHp + '  ⚔️' + h.atk, 180, 78);
+  ctx.fillText('체력 ' + h.hp + ' / ' + h.maxHp + '  ⚔️' + h.atk, 180, 78);
   obj.hudSprite.userData.tex.needsUpdate = true;
 }
 
+// ==================== 12종 무기 3D 메쉬 ====================
 function buildWeapon3DMeshById(weaponId, emMain) {
   const grp = new THREE.Group(), wCol = emMain ? emMain.colorHex : 0x95a5a6;
   const bladeMat = new THREE.MeshStandardMaterial({ color: wCol, emissive: wCol, emissiveIntensity: 0.48, metalness: 0.78, roughness: 0.18 });
@@ -2634,7 +2666,13 @@ function create3DHeroMesh(h) {
   const hudSprite = createHeroHudSprite(); root.add(hudSprite);
   const petSlot = new THREE.Group(); petSlot.position.set(-3.8, 0, -4.6); root.add(petSlot);
 
-  return { root: root, bodyRoot: bodyRoot, leftLeg: leftLeg, rightLeg: rightLeg, leftArm: leftArm, rightArm: rightArm, skinMat: skinMat, armorMat: armorMat, chestPlate: chestPlate, shoulderGroup: shoulderGroup, bandage: bandage, firstRing: firstRing, hairSlot: hairSlot, weaponSlot: weaponSlot, shieldSlot: shieldSlot, backSlot: backSlot, headSlot: headSlot, shieldDome: shieldDome, hudSprite: hudSprite, petSlot: petSlot, lastVisKey: '', lastPetKey: '', phase: Math.random() * 6 };
+  return {
+    root: root, bodyRoot: bodyRoot, leftLeg: leftLeg, rightLeg: rightLeg, leftArm: leftArm, rightArm: rightArm,
+    skinMat: skinMat, armorMat: armorMat, chestPlate: chestPlate, shoulderGroup: shoulderGroup,
+    bandage: bandage, firstRing: firstRing, hairSlot: hairSlot, weaponSlot: weaponSlot,
+    shieldSlot: shieldSlot, backSlot: backSlot, headSlot: headSlot, shieldDome: shieldDome,
+    hudSprite: hudSprite, petSlot: petSlot, lastVisKey: '', lastPetKey: '', phase: Math.random() * 6
+  };
 }
 
 function rebuildHeroHair(hairSlot, custom) {
@@ -2673,10 +2711,10 @@ function sync3DHeroAppearance(h, isFirstPlace, customObj3D, hidePetInsideSlot) {
     else if (h.maxHp >= 180) { o.armorMat.color.setHex(0x95a5a6); o.shoulderGroup.visible = true; o.chestPlate.visible = true; }
     else { o.armorMat.color.set(h.teamColor); o.shoulderGroup.visible = false; o.chestPlate.visible = false; }
 
-    while (o.weaponSlot.children.length > 0) o.weaponSlot.remove(o.weaponSlot.children[0]);
+    while (o.weaponSlot.children.length > 0) { const c = o.weaponSlot.children[0]; o.weaponSlot.remove(c); disposeSceneTree(c); }
     o.weaponSlot.add(buildWeapon3DMeshById(h.weaponId, emMain));
 
-    while (o.backSlot.children.length > 0) o.backSlot.remove(o.backSlot.children[0]);
+    while (o.backSlot.children.length > 0) { const c = o.backSlot.children[0]; o.backSlot.remove(c); disposeSceneTree(c); }
     if (h.accIds && h.accIds.indexOf('a_wings') !== -1) {
       const wM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffeaa7, emissiveIntensity: 0.45, side: THREE.DoubleSide });
       [-1.45, 1.45].forEach(function(wx, i) { const wg = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 0.16), wM); wg.position.set(wx, 0.5, -0.3); wg.rotation.y = i === 0 ? 0.35 : -0.35; o.backSlot.add(wg); });
@@ -2685,7 +2723,7 @@ function sync3DHeroAppearance(h, isFirstPlace, customObj3D, hidePetInsideSlot) {
       cp.position.set(0, -0.4, -0.2); cp.rotation.x = 0.18; o.backSlot.add(cp);
     }
 
-    while (o.headSlot.children.length > 0) o.headSlot.remove(o.headSlot.children[0]);
+    while (o.headSlot.children.length > 0) { const c = o.headSlot.children[0]; o.headSlot.remove(c); disposeSceneTree(c); }
     if (h.accIds && h.accIds.indexOf('a_horns') !== -1) {
       const hM = new THREE.MeshStandardMaterial({ color: 0xff3838, emissive: 0x800000, emissiveIntensity: 0.35 });
       [-0.55, 0.55].forEach(function(hx, i) { const hn = new THREE.Mesh(new THREE.ConeGeometry(0.26, 1.15, 8), hM); hn.position.set(hx, 0.25, 0); hn.rotation.z = i === 0 ? 0.45 : -0.45; o.headSlot.add(hn); });
@@ -2693,20 +2731,23 @@ function sync3DHeroAppearance(h, isFirstPlace, customObj3D, hidePetInsideSlot) {
       o.headSlot.add(new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.68, 0.6, 8), new THREE.MeshStandardMaterial({ color: 0xffd32a, metalness: 0.88 })));
     }
   }
-  if (hidePetInsideSlot) { while (o.petSlot.children.length > 0) o.petSlot.remove(o.petSlot.children[0]); return; }
+  if (hidePetInsideSlot) { while (o.petSlot.children.length > 0) { const c = o.petSlot.children[0]; o.petSlot.remove(c); disposeSceneTree(c); } return; }
   const petKey = (h.petId || '') + '|' + awkKey;
   if (o.lastPetKey !== petKey) {
     o.lastPetKey = petKey;
-    while (o.petSlot.children.length > 0) o.petSlot.remove(o.petSlot.children[0]);
+    while (o.petSlot.children.length > 0) { const c = o.petSlot.children[0]; o.petSlot.remove(c); disposeSceneTree(c); }
     if (h.petId) { const pm = create3DPetMesh(h.petId, h.petAwakening, 1.0); if (pm) o.petSlot.add(pm); }
   }
   if (o.petSlot.children.length > 0) o.petSlot.children[0].visible = Boolean(h.petHp > 0);
 }
 
+// ==================== 10종 개성 3D 펫 (곰 리모델링 & 거대 타이탄 1.85배) ====================
 function create3DPetMesh(petId, awakening, customScaleFactor) {
   const pd = getPetDataById(petId); if (!pd) return null;
   const g = new THREE.Group();
-  const mainMat = new THREE.MeshStandardMaterial({ color: pd.color, roughness: 0.38, metalness: pd.tier >= 8 ? 0.5 : 0.1, transparent: true, opacity: 1 });
+  const bearMat = new THREE.MeshStandardMaterial({ color: 0x8d5524, roughness: 0.55, transparent: true, opacity: 1 });
+  const creamMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.5, transparent: true, opacity: 1 });
+  const mainMat = (petId === 'p_bear') ? bearMat : new THREE.MeshStandardMaterial({ color: pd.color, roughness: 0.38, metalness: pd.tier >= 8 ? 0.5 : 0.1, transparent: true, opacity: 1 });
   const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45, transparent: true, opacity: 1 });
   const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e272e, roughness: 0.4, transparent: true, opacity: 1 });
   const goldMat = new THREE.MeshStandardMaterial({ color: 0xffd32a, metalness: 0.8, roughness: 0.2, transparent: true, opacity: 1 });
@@ -2718,9 +2759,10 @@ function create3DPetMesh(petId, awakening, customScaleFactor) {
       const hi = new THREE.Mesh(new THREE.SphereGeometry(0.04, 6, 6), whiteMat); hi.position.set(ex - 0.03, y + 0.04, z + 0.09); g.add(hi);
     });
   };
-  const add4Legs = function(h, r, zOff) {
-    [[-0.48, zOff], [0.48, zOff], [-0.48, -zOff], [0.48, -zOff]].forEach(function(lp) {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.9, h, 8), mainMat); leg.position.set(lp[0], h * 0.5, lp[1]); g.add(leg);
+  const add4Legs = function(legMat, h, r, zOff) {
+    [[-0.52, zOff], [0.52, zOff], [-0.52, -zOff], [0.52, -zOff]].forEach(function(lp) {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.05, h, 10), legMat);
+      leg.position.set(lp[0], h * 0.5, lp[1]); g.add(leg);
     });
   };
 
@@ -2728,39 +2770,103 @@ function create3DPetMesh(petId, awakening, customScaleFactor) {
     const body = new THREE.Mesh(new THREE.SphereGeometry(0.95, 16, 16), mainMat); body.position.y = 1.05; g.add(body);
     const beak = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.52, 6), new THREE.MeshStandardMaterial({ color: 0xff9f1a, transparent: true, opacity: 1 }));
     beak.rotation.x = Math.PI / 2; beak.position.set(0, 1.15, 1.08); g.add(beak);
+    const comb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), new THREE.MeshStandardMaterial({ color: 0xff4757, transparent: true, opacity: 1 })); comb.position.set(0, 2.02, 0.15); g.add(comb);
+    [-0.9, 0.9].forEach(function(wx, i) { const w = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 8), mainMat); w.scale.set(0.4, 0.7, 1.1); w.position.set(wx, 1.05, 0); w.rotation.z = i === 0 ? 0.3 : -0.3; g.add(w); });
     addEyes(1.32, 0.86, 0.3);
   } else if (petId === 'p_rabbit') {
     const body = new THREE.Mesh(new THREE.SphereGeometry(0.92, 16, 16), mainMat); body.scale.set(0.95, 0.9, 1.2); body.position.y = 0.95; g.add(body);
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.72, 16, 16), mainMat); head.position.set(0, 1.68, 0.72); g.add(head);
-    [-0.28, 0.28].forEach(function(ex) { const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 1.35, 10), mainMat); ear.position.set(ex, 2.75, 0.65); g.add(ear); });
-    add4Legs(0.65, 0.16, 0.55); addEyes(1.78, 1.36, 0.26);
+    const pinkMat = new THREE.MeshStandardMaterial({ color: 0xff9ff3, transparent: true, opacity: 1 });
+    [-0.28, 0.28].forEach(function(ex) {
+      const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 1.35, 10), mainMat); ear.position.set(ex, 2.75, 0.65); g.add(ear);
+      const inn = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 1.05, 8), pinkMat); inn.position.set(ex, 2.75, 0.74); g.add(inn);
+    });
+    const tail = new THREE.Mesh(new THREE.SphereGeometry(0.36, 10, 10), whiteMat); tail.position.set(0, 0.95, -1.18); g.add(tail);
+    add4Legs(mainMat, 0.65, 0.16, 0.55); addEyes(1.78, 1.36, 0.26);
   } else if (petId === 'p_dog' || petId === 'p_fox' || petId === 'p_wolf') {
     const body = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.95, 1.85), mainMat); body.position.y = 1.1; g.add(body);
+    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.65, 12, 12), whiteMat); chest.position.set(0, 1.05, 0.78); g.add(chest);
     const head = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.95, 1.05), mainMat); head.position.set(0, 1.9, 0.95); g.add(head);
-    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.38, 1.55, 8), petId === 'p_fox' ? whiteMat : mainMat); tail.rotation.x = -Math.PI / 2.6; tail.position.set(0, 1.45, -1.35); g.add(tail);
-    add4Legs(0.8, 0.18, 0.65); addEyes(2.05, 1.48, 0.3);
-  } else if (petId === 'p_bear' || petId === 'p_tiger' || petId === 'p_lion') {
+    const snout = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.42, 0.62), whiteMat); snout.position.set(0, 1.72, 1.55); g.add(snout);
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), darkMat); nose.position.set(0, 1.84, 1.86); g.add(nose);
+    [-0.38, 0.38].forEach(function(ex) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.68, 6), mainMat); ear.position.set(ex, 2.65, 0.9); g.add(ear); });
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.38, 1.55, 8), petId === 'p_fox' ? whiteMat : mainMat);
+    tail.rotation.x = -Math.PI / 2.6; tail.position.set(0, 1.45, -1.35); g.add(tail);
+    add4Legs(mainMat, 0.8, 0.18, 0.65); addEyes(2.05, 1.48, 0.3);
+  } else if (petId === 'p_bear') {
+    // 그리즐리 곰 리모델링: 듬직한 네모 몸통 + 베이지 배/주둥이 + 둥근 귀 + 붉은 스카프 + 튼튼한 다리
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.25, 1.85), bearMat); body.position.y = 1.25; g.add(body);
+    const belly = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.88, 1.92), creamMat); belly.position.set(0, 1.15, 0.02); g.add(belly);
+    const scarf = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.24, 1.92), new THREE.MeshStandardMaterial({ color: 0xff4757, roughness: 0.4, transparent: true, opacity: 1 }));
+    scarf.position.set(0, 1.82, 0.05); g.add(scarf);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(1.32, 1.15, 1.22), bearMat); head.position.set(0, 2.42, 0.85); g.add(head);
+    const snout = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.46, 0.55), creamMat); snout.position.set(0, 2.22, 1.52); g.add(snout);
+    const nose = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.18, 0.16), darkMat); nose.position.set(0, 2.34, 1.8); g.add(nose);
+    [-0.58, 0.58].forEach(function(ex) {
+      const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.24, 14), bearMat);
+      ear.rotation.x = Math.PI / 2; ear.position.set(ex, 3.05, 0.82); g.add(ear);
+    });
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 0.36), bearMat); tail.position.set(0, 1.15, -1.05); g.add(tail);
+    add4Legs(bearMat, 0.72, 0.28, 0.65);
+    addEyes(2.55, 1.47, 0.34);
+  } else if (petId === 'p_tiger' || petId === 'p_lion') {
     const body = new THREE.Mesh(new THREE.SphereGeometry(1.05, 16, 16), mainMat); body.scale.set(1.05, 0.95, 1.35); body.position.y = 1.25; g.add(body);
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.82, 16, 16), mainMat); head.position.set(0, 2.05, 0.95); g.add(head);
-    add4Legs(0.9, 0.24, 0.72); addEyes(2.18, 1.72, 0.32);
+    const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.42, 0.45), new THREE.MeshStandardMaterial({ color: 0xffeaa7, transparent: true, opacity: 1 })); muzzle.position.set(0, 1.88, 1.65); g.add(muzzle);
+    [-0.55, 0.55].forEach(function(ex) { const ear = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 10), mainMat); ear.position.set(ex, 2.7, 0.85); g.add(ear); });
+    if (petId === 'p_lion') {
+      const maneM = new THREE.MeshStandardMaterial({ color: 0xd35400, transparent: true, opacity: 1 });
+      for (let m = 0; m < 12; m++) { const a = (m / 12) * Math.PI * 2; const t = new THREE.Mesh(new THREE.SphereGeometry(0.36, 8, 8), maneM); t.position.set(Math.cos(a) * 0.78, 2.05 + Math.sin(a) * 0.78, 0.82); g.add(t); }
+    }
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.1, 1.4, 8), mainMat); tail.rotation.x = -Math.PI / 3; tail.position.set(0, 1.35, -1.55); g.add(tail);
+    add4Legs(mainMat, 0.9, 0.24, 0.72); addEyes(2.18, 1.72, 0.32);
   } else {
     const isDragon = (petId === 'p_dragon');
     const body = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.85, 2.2, 12), mainMat); body.rotation.x = Math.PI / 2; body.position.y = 1.4; g.add(body);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 1.3, 10), mainMat); neck.rotation.x = 0.45; neck.position.set(0, 2.15, 1.15); g.add(neck);
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.78, 1.35), mainMat); head.position.set(0, 2.65, 1.65); g.add(head);
     const wMat = new THREE.MeshStandardMaterial({ color: isDragon ? 0xff9f1a : 0xff4757, emissive: 0xff6b81, emissiveIntensity: 0.55, side: THREE.DoubleSide, transparent: true, opacity: 1 });
-    [-1.95, 1.95].forEach(function(wx, i) { const w1 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.16, 1.45), wMat); w1.position.set(wx, 1.85, 0.1); w1.rotation.z = i === 0 ? 0.35 : -0.35; g.add(w1); });
+    [-1.95, 1.95].forEach(function(wx, i) {
+      const w1 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.16, 1.45), wMat);
+      w1.position.set(wx, 1.85, 0.1); w1.rotation.z = i === 0 ? 0.35 : -0.35; g.add(w1);
+      const wTip = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.5, 4), goldMat);
+      wTip.rotation.z = i === 0 ? Math.PI / 2 : -Math.PI / 2; wTip.position.set(wx * 1.65, 2.25, 0.1); g.add(wTip);
+    });
+    if (isDragon) {
+      [-0.36, 0.36].forEach(function(hx, i) { const horn = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.1, 6), whiteMat); horn.position.set(hx, 3.25, 1.35); horn.rotation.set(-0.4, 0, i === 0 ? 0.35 : -0.35); g.add(horn); });
+      for (let s = 0; s < 4; s++) { const sp = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.55, 5), goldMat); sp.position.set(0, 2.1, 0.6 - s * 0.55); g.add(sp); }
+    } else {
+      const crest = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.9, 6), goldMat); crest.rotation.x = -0.5; crest.position.set(0, 3.2, 1.45); g.add(crest);
+    }
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.45, 2.8, 8), wMat); tail.rotation.x = -Math.PI / 2; tail.position.set(0, 1.3, -2.2); g.add(tail);
     addEyes(2.78, 2.32, 0.32);
   }
 
+  // 거대화 타이탄(aw_titan) 1.85배 대폭 확대 + 황금 왕관·거대 오라 링
   let scaleMult = 1.0;
   if (awakening) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.14, 8, 22), new THREE.MeshBasicMaterial({ color: awakening.hidden ? 0xfffa65 : 0x00d2d3, transparent: true, opacity: 1 }));
-    ring.rotation.x = Math.PI / 2; ring.position.y = 1.3; g.add(ring);
-    if (awakening.id === 'aw_titan') scaleMult = 1.32;
-    else if (awakening.id === 'aw_divine') scaleMult = 1.16;
+    if (awakening.id === 'aw_titan') {
+      scaleMult = 1.85;
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.78, 0.72, 8), goldMat);
+      crown.position.set(0, 3.15, 0.85); g.add(crown);
+      const titanRing = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.22, 10, 28), new THREE.MeshBasicMaterial({ color: 0xfffa65, transparent: true, opacity: 0.9 }));
+      titanRing.rotation.x = Math.PI / 2; titanRing.position.y = 1.5; g.add(titanRing);
+    } else if (awakening.id === 'aw_divine') {
+      scaleMult = 1.35;
+      const divWingMat = new THREE.MeshBasicMaterial({ color: 0xfffa65, side: THREE.DoubleSide, transparent: true, opacity: 0.88 });
+      [-1.7, 1.7].forEach(function(wx, idx){
+        const wing = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.35, 0.14), divWingMat);
+        wing.position.set(wx, 2.3, -0.35); wing.rotation.z = idx === 0 ? 0.42 : -0.42; g.add(wing);
+      });
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.12, 10, 24), goldMat);
+      halo.rotation.x = Math.PI / 2; halo.position.set(0, 3.3, 0.8); g.add(halo);
+    } else {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.14, 8, 22), new THREE.MeshBasicMaterial({ color: 0x00d2d3, transparent: true, opacity: 1 }));
+      ring.rotation.x = Math.PI / 2; ring.position.y = 1.3; g.add(ring);
+    }
   }
 
-  const basePetScale = Math.min(0.9, 0.5 + (pd.tier || 1) * 0.04) * (customScaleFactor || 1.0);
+  const basePetScale = Math.min(0.95, 0.52 + (pd.tier || 1) * 0.042) * (customScaleFactor || 1.0);
   g.scale.setScalar(basePetScale * scaleMult);
   return g;
 }
@@ -2768,118 +2874,323 @@ function create3DPetMesh(petId, awakening, customScaleFactor) {
 function setPetMeshOpacity(petGroup, alpha) {
   if (!petGroup) return;
   const clamped = Math.max(0, Math.min(1, alpha));
-  petGroup.traverse(function(node) { if (node.isMesh && node.material) { node.material.transparent = true; node.material.opacity = clamped; } });
+  petGroup.traverse(function(node) {
+    if (node.isMesh && node.material) {
+      node.material.transparent = true;
+      node.material.opacity = clamped;
+    }
+  });
+}
+
+// ==================== 용 브레스 빔 & 10종 동물별 고유 공격 모션 ====================
+function spawnBreathBeam3D(startWorld, endWorld, beamColor) {
+  if (!scene) return;
+  const dist = Math.max(2, startWorld.distanceTo(endWorld));
+  const beamGeo = new THREE.CylinderGeometry(0.55, 1.35, dist, 12);
+  const beamMat = new THREE.MeshBasicMaterial({ color: beamColor || 0xff9f1a, transparent: true, opacity: 0.9 });
+  const beam = new THREE.Mesh(beamGeo, beamMat);
+
+  const mid = new THREE.Vector3().lerpVectors(startWorld, endWorld, 0.5);
+  beam.position.copy(mid);
+  const dirVec = new THREE.Vector3().subVectors(endWorld, startWorld).normalize();
+  beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dirVec);
+  scene.add(beam);
+
+  breathBeams3D.push({ mesh: beam, life: 0.45 });
+  capFxArray(breathBeams3D, 24);
 }
 
 function updateActivePetAnim(clockVal) {
   if (!activePetAnim) return;
-  const pa = activePetAnim, atkObj = heroes3D[pa.atkIdx];
+  const pa = activePetAnim;
+  const atkObj = heroes3D[pa.atkIdx];
   if (!pa.petMesh || !atkObj) return;
+
   if (pa.phase === 'accompany_run') {
-    pa.petMesh.position.lerpVectors(pa.runStartLocal, pa.runSideLocal, Math.min(1, pa.progress));
+    const pRatio = Math.min(1, pa.progress);
+    pa.petMesh.position.lerpVectors(pa.runStartLocal, pa.runSideLocal, pRatio);
     pa.petMesh.position.y = Math.abs(Math.sin(clockVal * 5.0)) * 0.35;
   } else if (pa.phase === 'pet_strike') {
-    pa.petProgress += 0.025;
-    pa.petMesh.position.lerpVectors(pa.runSideLocal, pa.strikeSideLocal, Math.min(1, pa.petProgress));
-    pa.petMesh.position.y = Math.sin(Math.min(1, pa.petProgress) * Math.PI) * 1.1;
+    if (pa.style === 'breath') {
+      // 용·불사조: 공중에서 화염 브레스 줄기 발사 & 불덩이 타격
+      pa.breathFrame = (pa.breathFrame || 0) + 1;
+      const moveT = Math.min(1, pa.breathFrame / 22);
+      pa.petMesh.position.lerpVectors(pa.runSideLocal, pa.strikeSideLocal, moveT);
+      pa.petMesh.position.y = 3.2 + Math.sin(clockVal * 4.5) * 0.28;
+      pa.petMesh.rotation.x = 0.25;
+
+      if (pa.breathFrame >= 16 && pa.breathFrame <= 72 && pa.breathFrame % 3 === 0) {
+        const worldPetPos = new THREE.Vector3();
+        pa.petMesh.getWorldPosition(worldPetPos);
+        const startFlame = worldPetPos.clone().add(new THREE.Vector3(0, 2.2, 1.2));
+        const endFlame = new THREE.Vector3(pa.worldTargetPos.x, 2.6, pa.worldTargetPos.z);
+        spawnBreathBeam3D(startFlame, endFlame, pa.petColor || 0xff9f1a);
+        const fPos = new THREE.Vector3().lerpVectors(startFlame, endFlame, ((pa.breathFrame - 16) / 56));
+        spawn3DExplosion(fPos, pa.petColor || 0xff4757, 6, 0.75);
+        if (pa.breathFrame % 12 === 0) playSFX('breath');
+      }
+
+      if (pa.breathFrame >= 76 && !pa.didHit) {
+        pa.didHit = true;
+        pa.petMesh.rotation.x = 0;
+        recoilAnims[pa.targetIdx] = { timer: 0 };
+        if (pa.onHit) { const fn = pa.onHit; pa.onHit = null; fn(); }
+        pa.phase = 'return_with_owner';
+        pa.returnStartLocal = pa.petMesh.position.clone();
+        pa.backProgress = 0;
+      }
+      return;
+    }
+
+    pa.petProgress += 0.024;
+    const tRatio = Math.min(1, pa.petProgress);
+    pa.petMesh.position.lerpVectors(pa.runSideLocal, pa.strikeSideLocal, tRatio);
+
+    if (pa.style === 'peck') {
+      // 병아리: 콕콕 쪼기
+      pa.petMesh.position.y = Math.abs(Math.sin(clockVal * 20)) * 0.5;
+      pa.petMesh.rotation.x = Math.sin(clockVal * 20) * 0.42;
+    } else if (pa.style === 'hop') {
+      // 산토끼: 깡충 점프 박치기
+      pa.petMesh.position.y = Math.abs(Math.sin(tRatio * Math.PI * 3)) * 1.8;
+    } else if (pa.style === 'bark_ram') {
+      // 시바견: 짖으며 돌진 박치기
+      pa.petMesh.position.y = Math.abs(Math.sin(tRatio * Math.PI * 2)) * 0.65;
+      pa.petMesh.rotation.x = Math.sin(tRatio * Math.PI) * 0.25;
+    } else if (pa.style === 'fox_spin' || pa.style === 'tiger_claw') {
+      // 불여우·백호: 회전하며 할퀴기
+      pa.petMesh.position.y = Math.sin(tRatio * Math.PI) * 0.95;
+      pa.petMesh.rotation.y += 0.38;
+    } else if (pa.style === 'wolf_dash') {
+      // 설원 늑대: 낮게 질주하며 덮치기
+      pa.petMesh.position.y = 0.25 + Math.abs(Math.sin(tRatio * Math.PI * 2)) * 0.5;
+      pa.petMesh.rotation.x = 0.2;
+    } else if (pa.style === 'slam') {
+      // 그리즐리 곰: 높이 들어올렸다가 쿵 내려찍기
+      pa.petMesh.position.y = Math.sin(tRatio * Math.PI) * 1.9;
+      pa.petMesh.rotation.x = tRatio < 0.7 ? -0.35 : 0.45;
+    } else if (pa.style === 'lion_roar') {
+      // 황금 사자: 도약 후 포효 충격파
+      pa.petMesh.position.y = Math.sin(tRatio * Math.PI) * 1.3;
+      pa.petMesh.rotation.x = -0.25;
+    } else {
+      pa.petMesh.position.y = Math.sin(tRatio * Math.PI) * 0.9;
+    }
+
     if (pa.petProgress >= 1 && !pa.didHit) {
-      pa.didHit = true; recoilAnims[pa.targetIdx] = { timer: 0 };
+      pa.didHit = true;
+      pa.petMesh.rotation.x = 0; pa.petMesh.rotation.y = 0;
+      recoilAnims[pa.targetIdx] = { timer: 0 };
       if (pa.onHit) { const fn = pa.onHit; pa.onHit = null; fn(); }
-      pa.phase = 'return_with_owner'; pa.returnStartLocal = pa.petMesh.position.clone(); pa.backProgress = 0;
+      pa.phase = 'return_with_owner';
+      pa.returnStartLocal = pa.petMesh.position.clone();
+      pa.backProgress = 0;
     }
   } else if (pa.phase === 'return_with_owner') {
     pa.backProgress = Math.min(1, (pa.backProgress || 0) + 0.028);
     pa.petMesh.position.lerpVectors(pa.returnStartLocal || pa.strikeSideLocal, pa.runStartLocal, pa.backProgress);
-    if (pa.backProgress >= 1) { pa.petMesh.position.copy(pa.runStartLocal); const doneFn = pa.onComplete; activePetAnim = null; if (doneFn) doneFn(); }
+    pa.petMesh.position.y = Math.abs(Math.sin(clockVal * 5.0)) * 0.25;
+    if (pa.backProgress >= 1) {
+      pa.petMesh.position.copy(pa.runStartLocal);
+      const doneFn = pa.onComplete; activePetAnim = null; if (doneFn) doneFn();
+    }
   }
 }
 
+// ==================== 3D 이펙트: 소매치기 코인 궤적 · 거대 운석 낙하 · 독안개 구름 · 폭발/충격파/낙뢰 ====================
 function spawnStealCoins3D(victimPos) {
   if (!scene) return;
-  const coinGeo = new THREE.CylinderGeometry(0.58, 0.58, 0.16, 16), coinMat = new THREE.MeshBasicMaterial({ color: 0xffd32a, transparent: true, opacity: 1 });
-  for (let i = 0; i < 14; i++) {
+  const coinGeo = new THREE.CylinderGeometry(0.62, 0.62, 0.18, 16);
+  const coinMat = new THREE.MeshBasicMaterial({ color: 0xffd32a, transparent: true, opacity: 1 });
+  for (let i = 0; i < 16; i++) {
     const disc = new THREE.Mesh(coinGeo, coinMat); disc.rotation.x = Math.PI / 2;
-    const ang = (i / 14) * Math.PI * 2;
-    disc.position.set(victimPos.x + Math.cos(ang) * 1.4, 2.4, victimPos.z + Math.sin(ang) * 1.4);
+    const ang = (i / 16) * Math.PI * 2;
+    disc.position.set(victimPos.x + Math.cos(ang) * 1.4, 2.6 + (i % 3) * 0.4, victimPos.z + Math.sin(ang) * 1.4);
     scene.add(disc);
-    coinTrails3D.push({ mesh: disc, vel: new THREE.Vector3(Math.cos(ang) * 0.45, 0.6, Math.sin(ang) * 0.45), rotSpd: 0.24, life: 1.25 });
+    coinTrails3D.push({ mesh: disc, vel: new THREE.Vector3(Math.cos(ang) * 0.45, 0.65, Math.sin(ang) * 0.45), rotSpd: 0.25, life: 1.3 });
   }
+  capFxArray(coinTrails3D, 64);
+  spawnSparkleRing(new THREE.Vector3(victimPos.x, 0.5, victimPos.z));
   spawnShockwaveRing(victimPos, 0xffd32a);
+}
+
+function spawnMeteorRock3D(worldPos) {
+  if (!scene) return;
+  playSFX('critical');
+  const rock = new THREE.Mesh(
+    new THREE.DodecahedronGeometry(3.2, 0),
+    new THREE.MeshStandardMaterial({ color: 0x5c3c24, emissive: 0xff4757, emissiveIntensity: 0.55, roughness: 0.8 })
+  );
+  rock.position.set(worldPos.x + 14, 42, worldPos.z + 10);
+  scene.add(rock);
+  meteorRocks3D.push({
+    mesh: rock,
+    target: new THREE.Vector3(worldPos.x, 1.6, worldPos.z),
+    progress: 0,
+    didImpact: false
+  });
+  capFxArray(meteorRocks3D, 16);
+}
+
+function spawnPoisonCloud3D(worldPos) {
+  if (!scene) return;
+  playSFX('breath');
+  const colors = [0x8e44ad, 0x2ecc71, 0x9b59b6];
+  for (let i = 0; i < 28; i++) {
+    const cMat = new THREE.MeshBasicMaterial({ color: colors[i % colors.length], transparent: true, opacity: 0.72 });
+    const puff = new THREE.Mesh(new THREE.SphereGeometry(1.35 + (i % 3) * 0.45, 10, 10), cMat);
+    const ang = (i / 28) * Math.PI * 2;
+    const rad = 1.2 + (i % 4) * 1.5;
+    puff.position.set(worldPos.x + Math.cos(ang) * rad, 1.2 + (i % 3) * 0.9, worldPos.z + Math.sin(ang) * rad);
+    scene.add(puff);
+    particles3D.push({
+      mesh: puff,
+      vel: new THREE.Vector3(Math.cos(ang) * 0.14, 0.12, Math.sin(ang) * 0.14),
+      life: 1.45
+    });
+  }
+  capFxArray(particles3D, 180);
+  spawnShockwaveRing(worldPos, 0x9b59b6);
 }
 
 function spawn3DExplosion(pos, colorHex, count, spd) {
   if (!scene) return;
   const s = spd || 1.0;
   for (let i = 0; i < count; i++) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.85, 0.85), new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? colorHex : 0xfffa65 }));
+    const isOrb = (i % 3 === 0);
+    const geo = isOrb ? new THREE.SphereGeometry(0.62, 8, 8) : new THREE.BoxGeometry(0.95, 0.95, 0.95);
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? colorHex : 0xfffa65 }));
     m.position.copy(pos); scene.add(m);
-    particles3D.push({ mesh: m, vel: new THREE.Vector3((Math.random()-0.5)*1.6*s, (Math.random()*1.4+0.35)*s, (Math.random()-0.5)*1.6*s), life: 1.1 });
+    particles3D.push({ mesh: m, vel: new THREE.Vector3((Math.random()-0.5)*1.65*s, (Math.random()*1.45+0.35)*s, (Math.random()-0.5)*1.65*s), life: 1.2 });
   }
+  capFxArray(particles3D, 180);
 }
+
 function spawnShockwaveRing(pos, colorHex) {
   if (!scene) return;
-  const ring = new THREE.Mesh(new THREE.RingGeometry(1.1, 2.6, 32), new THREE.MeshBasicMaterial({ color: colorHex || 0xfffa65, side: THREE.DoubleSide, transparent: true, opacity: 0.95 }));
-  ring.rotation.x = -Math.PI / 2; ring.position.set(pos.x, 0.35, pos.z); scene.add(ring);
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(1.1, 2.6, 32),
+    new THREE.MeshBasicMaterial({ color: colorHex || 0xfffa65, side: THREE.DoubleSide, transparent: true, opacity: 0.95 })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(pos.x, 0.35, pos.z);
+  scene.add(ring);
   shockwaveRings.push({ mesh: ring, life: 1.0, maxScale: 10.5 });
+  capFxArray(shockwaveRings, 30);
 }
+
 function spawnDustPuff(pos) {
   if (!scene) return;
-  const m = new THREE.Mesh(new THREE.SphereGeometry(0.45, 6, 6), new THREE.MeshBasicMaterial({ color: 0xdfe4ea, transparent: true, opacity: 0.7 }));
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.48, 6, 6), new THREE.MeshBasicMaterial({ color: 0xdfe4ea, transparent: true, opacity: 0.72 }));
   m.position.set(pos.x, 0.35, pos.z); scene.add(m);
-  particles3D.push({ mesh: m, vel: new THREE.Vector3(0, 0.14, 0), life: 0.55 });
+  particles3D.push({ mesh: m, vel: new THREE.Vector3((Math.random()-0.5)*0.2, 0.14, (Math.random()-0.5)*0.2), life: 0.6 });
+  capFxArray(particles3D, 180);
 }
+
 function spawnSparkleRing(pos) {
   if (!scene) return;
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.7, 2.0, 26), new THREE.MeshBasicMaterial({ color: 0xfffa65, side: THREE.DoubleSide, transparent: true, opacity: 1 }));
   ring.rotation.x = -Math.PI / 2; ring.position.copy(pos); scene.add(ring);
   sparkleRings.push({ mesh: ring, life: 1.0 });
+  capFxArray(sparkleRings, 30);
 }
+
 function spawnLightning3D(worldPos) {
   if (!scene) return;
   playSFX('lightning');
   const fl = document.getElementById('lightning-flash-overlay');
   if (fl) { fl.style.background = 'rgba(255,255,220,0.72)'; setTimeout(function(){ fl.style.background = 'rgba(255,255,220,0)'; }, 170); }
-  const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.7, 56, 10), new THREE.MeshBasicMaterial({ color: 0xfffa65, transparent: true, opacity: 1 }));
-  bolt.position.set(worldPos.x, 28, worldPos.z); scene.add(bolt); lightningBolts.push({ mesh: bolt, life: 1.25 });
-  spawnShockwaveRing(worldPos, 0xfffa65); spawn3DExplosion(new THREE.Vector3(worldPos.x, 4, worldPos.z), 0xfffa65, 45, 1.5);
+
+  const mainBolt = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.7, 56, 10), new THREE.MeshBasicMaterial({ color: 0xfffa65, transparent: true, opacity: 1 }));
+  mainBolt.position.set(worldPos.x, 28, worldPos.z); scene.add(mainBolt);
+  lightningBolts.push({ mesh: mainBolt, life: 1.3 });
+  capFxArray(lightningBolts, 30);
+
+  spawnShockwaveRing(worldPos, 0xfffa65);
+  spawn3DExplosion(new THREE.Vector3(worldPos.x, 4, worldPos.z), 0xfffa65, 42, 1.45);
   screenShakeTime = 20;
 }
+
+// ==================== 독립 3D 쇼케이스 뷰어 (4인 2×2 / 8인 4×2) ====================
+const SPLIT8_POSES = [
+  { armR: -0.65, armL: 0.35,  torsoPitch: -0.04, lean: 0.05  },
+  { armR: 0.15,  armL: -0.80, torsoPitch: 0.03,  lean: -0.05 },
+  { armR: -1.10, armL: -0.50, torsoPitch: -0.08, lean: 0.07  },
+  { armR: -0.45, armL: -0.45, torsoPitch: 0.06,  lean: 0.0   },
+  { armR: -0.85, armL: 0.20,  torsoPitch: -0.05, lean: -0.05 },
+  { armR: -1.20, armL: -1.20, torsoPitch: -0.10, lean: 0.0   },
+  { armR: -0.35, armL: 0.55,  torsoPitch: -0.03, lean: 0.04  },
+  { armR: -0.70, armL: -0.60, torsoPitch: 0.04,  lean: -0.04 }
+];
 
 function buildSplit8IndependentScenes() {
   destroySplit8IndependentScenes();
   if (!window.THREE) return;
+
   for (let i = 0; i < activeHeroes.length; i++) {
     const h = activeHeroes[i], cellEl = document.getElementById('s8-cell-' + i);
     if (!h || !cellEl) continue;
+
     let stageHost = cellEl.querySelector('.s8-3d-host');
-    if (!stageHost) { stageHost = document.createElement('div'); stageHost.className = 's8-3d-host'; stageHost.style.cssText = 'position:absolute; inset:32px 6px 28px 6px; z-index:1; pointer-events:none; border-radius:14px; overflow:hidden; background:#0d1526;'; cellEl.appendChild(stageHost); }
+    if (!stageHost) {
+      stageHost = document.createElement('div');
+      stageHost.className = 's8-3d-host';
+      stageHost.style.cssText = 'position:absolute; inset:32px 6px 38px 6px; z-index:1; pointer-events:none; border-radius:14px; overflow:hidden; background:#0d1526;';
+      cellEl.appendChild(stageHost);
+    }
     stageHost.innerHTML = '';
-    const rect = stageHost.getBoundingClientRect(), cw = Math.max(120, Math.floor(rect.width || 240)), ch = Math.max(100, Math.floor(rect.height || 180));
+
+    const rect = stageHost.getBoundingClientRect();
+    const cw = Math.max(120, Math.floor(rect.width || 240)), ch = Math.max(100, Math.floor(rect.height || 180));
+
     const miniScene = new THREE.Scene(); miniScene.background = new THREE.Color(0x0d1526);
-    const miniCam = new THREE.PerspectiveCamera(38, cw / ch, 0.5, 120); miniCam.position.set(0.4, 3.2, 12.8); miniCam.lookAt(0.4, 2.6, 0);
-    const miniRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); miniRenderer.setSize(cw, ch); miniRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const miniCam = new THREE.PerspectiveCamera(38, cw / ch, 0.5, 120);
+    miniCam.position.set(0.4, 3.2, 12.8); miniCam.lookAt(0.4, 2.6, 0);
+
+    const miniRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    miniRenderer.setSize(cw, ch); miniRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     stageHost.appendChild(miniRenderer.domElement);
+
     miniScene.add(new THREE.HemisphereLight(0xffffff, 0x2c3e50, 1.15));
     const dir = new THREE.DirectionalLight(0xfff5e4, 1.25); dir.position.set(8, 16, 14); miniScene.add(dir);
 
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.5, 0.35, 24), new THREE.MeshStandardMaterial({ color: h.teamColor, roughness: 0.35 }));
+    pad.position.set(-1.3, -0.15, 0); miniScene.add(pad);
+
     const heroObj = create3DHeroMesh(h);
     sync3DHeroAppearance(h, false, heroObj, true);
-    heroObj.root.position.set(-1.3, 0, 0); heroObj.hudSprite.visible = false; miniScene.add(heroObj.root);
+    heroObj.root.position.set(-1.3, 0, 0); heroObj.root.rotation.set(0, 0, 0); heroObj.hudSprite.visible = false;
+    miniScene.add(heroObj.root);
 
     let petMesh = null;
     const isFadeIn = Boolean(h._gotNewPetInRound);
     if (h.petId && h.petHp > 0) {
       petMesh = create3DPetMesh(h.petId, h.petAwakening, 1.0);
-      if (petMesh) { petMesh.position.set(3.2, 0, 0.6); setPetMeshOpacity(petMesh, isFadeIn ? 0.0 : 1.0); miniScene.add(petMesh); }
+      if (petMesh) {
+        petMesh.position.set(3.2, 0, 0.6); petMesh.rotation.set(0, 0.15, 0);
+        setPetMeshOpacity(petMesh, isFadeIn ? 0.0 : 1.0);
+        miniScene.add(petMesh);
+      }
     }
+
     miniRenderer.render(miniScene, miniCam);
-    split8MiniViewers.push({ idx: i, hero: h, cellEl: cellEl, stageHost: stageHost, scene: miniScene, camera: miniCam, renderer: miniRenderer, heroObj: heroObj, petMesh: petMesh, isFadeIn: isFadeIn });
+    split8MiniViewers.push({
+      idx: i, hero: h, cellEl: cellEl, stageHost: stageHost,
+      scene: miniScene, camera: miniCam, renderer: miniRenderer,
+      heroObj: heroObj, petMesh: petMesh, isFadeIn: isFadeIn
+    });
   }
   split8StartTime = clock3D;
 }
 
 function destroySplit8IndependentScenes() {
-  split8MiniViewers.forEach(function(mv) { try { if (mv.renderer) mv.renderer.dispose(); if (mv.stageHost) mv.stageHost.innerHTML = ''; } catch (e) {} });
+  split8MiniViewers.forEach(function(mv) {
+    try {
+      if (mv.scene) disposeSceneTree(mv.scene);
+      if (mv.renderer && mv.renderer.dispose) mv.renderer.dispose();
+      if (mv.stageHost) mv.stageHost.innerHTML = '';
+    } catch (e) {}
+  });
   split8MiniViewers = [];
 }
 
@@ -2887,17 +3198,40 @@ function renderSplit8IndependentScenes(tVal) {
   if (!split8Active3D) return;
   if (split8MiniViewers.length === 0) buildSplit8IndependentScenes();
   const elapsed = Math.max(0, tVal - split8StartTime);
+
   split8MiniViewers.forEach(function(mv) {
-    const h = mv.hero, o = mv.heroObj; if (!h || !o) return;
-    o.bodyRoot.position.y = Math.sin(tVal * 2.4 + o.phase) * 0.18;
-    if (mv.petMesh && h.petHp > 0) setPetMeshOpacity(mv.petMesh, mv.isFadeIn ? Math.min(1, elapsed / 1.1) : 1.0);
+    const h = mv.hero, o = mv.heroObj;
+    if (!h || !o || !mv.renderer || !mv.scene || !mv.camera) return;
+    const pose = SPLIT8_POSES[mv.idx % SPLIT8_POSES.length];
+    const isLowHp = (!h.isKO && h.hp <= h.maxHp * 0.35);
+    const isExcited = Boolean(h._newlyUpdatedInRound || h._gotNewPetInRound || h.petAwakening);
+    const breath = Math.sin(tVal * (isLowHp ? 1.4 : 2.3) + o.phase);
+
+    if (isExcited) {
+      o.bodyRoot.position.y = Math.abs(Math.sin(tVal * 2.4 + o.phase)) * 0.38;
+      o.bodyRoot.rotation.x = -0.04;
+      o.rightArm.rotation.x = pose.armR - 0.25 + Math.sin(tVal * 3.5) * 0.16;
+      o.leftArm.rotation.x = pose.armL - 0.25 - Math.sin(tVal * 3.5) * 0.16;
+    } else if (isLowHp) {
+      o.bodyRoot.position.y = breath * 0.06;
+      o.bodyRoot.rotation.x = 0.22 + breath * 0.02;
+    } else {
+      o.bodyRoot.position.y = breath * 0.12;
+      o.bodyRoot.rotation.x = pose.torsoPitch + breath * 0.02;
+      o.rightArm.rotation.x = pose.armR + breath * 0.12;
+      o.leftArm.rotation.x = pose.armL - breath * 0.12;
+    }
+
+    if (mv.petMesh && h.petHp > 0) {
+      setPetMeshOpacity(mv.petMesh, mv.isFadeIn ? Math.min(1, elapsed / 1.1) : 1.0);
+    }
     mv.renderer.render(mv.scene, mv.camera);
   });
 }
 </script>
 <!-- ==================== [히어로 배틀 6부작 중 3부 끝! 바로 아래 줄에 4부 코드를 이어 붙여넣으세요] ==================== -->
 <script>
-// ==================== 4부 스크립트: 4인/8인 설정 & 전환 · 연습방 · 60FPS 3D 루프 · 퀴즈/뺏기버저 · 공격/펫동행 · 몰아발동→쇼케이스 ====================
+// ==================== 4부 스크립트: 4인/8인 전환 · 연습방(펫교체/거대타이탄) · 60FPS 루프(브레스/운석) · 공격&펫동행 · 스킬후 쇼케이스 ====================
 let playerCountMode = 8;
 let currentTurnStep = 0;
 let currentTurnHeroIdx = 0;
@@ -2939,7 +3273,7 @@ function setPlayerCountMode(cnt) {
   const sb = document.getElementById('start-game-main-btn');
   if (b4) b4.className = 'cnt-mode-btn' + (playerCountMode === 4 ? ' active-cnt' : '');
   if (b8) b8.className = 'cnt-mode-btn' + (playerCountMode === 8 ? ' active-cnt' : '');
-  if (sb) sb.innerText = '🚀 ' + playerCountMode + '인 3D 히어로 배틀 시작! (기초 HP 150)';
+  if (sb) sb.innerText = '🚀 ' + playerCountMode + '인 3D 히어로 배틀 시작! (기초 체력 150)';
   renderSetupTeams();
 }
 
@@ -2987,33 +3321,52 @@ function practiceSwitchCountMode() {
   updateBattleUI();
 }
 
+function practiceCyclePet() {
+  const h = activeHeroes[0]; if (!h || !SHOP_PETS.length) return;
+  let curIdx = SHOP_PETS.findIndex(function(p){ return p.id === h.petId; });
+  const nextPet = SHOP_PETS[(curIdx + 1) % SHOP_PETS.length];
+  h.petId = nextPet.id;
+  h.petMaxHp = nextPet.maxHp + (h.petAwakening && h.petAwakening.id === 'aw_titan' ? 35 : 0);
+  h.petHp = h.petMaxHp;
+  h._newlyUpdatedInRound = true;
+  h._gotNewPetInRound = true;
+  playSFX('shop');
+  updateBattleUI();
+}
+
+function practiceForceTitan() {
+  const h = activeHeroes[0]; if (!h) return;
+  if (!h.petId) { h.petId = 'p_bear'; h.petMaxHp = 85; h.petHp = 85; }
+  if (!h.petAwakening || h.petAwakening.id !== 'aw_titan') {
+    h.petMaxHp += 35;
+    h.petHp += 35;
+  }
+  h.petAwakening = { id: 'aw_titan', name: '거대 타이탄', icon: '🌟', hidden: true, desc: '[히든] 펫이 엄청 커지고 공격 +40% · 체력 +35' };
+  h._newlyUpdatedInRound = true;
+  h._gotHiddenInRound = true;
+  playSFX('golden');
+  updateBattleUI();
+}
+
 function renderPracticePetPanel() {
   const panel = document.getElementById('practice-pet-panel');
   if (!panel || appRole !== 'practice' || !activeHeroes[0]) return;
   const h = activeHeroes[0];
   const pd = h.petId ? getPetDataById(h.petId) : null;
   const infoEl = document.getElementById('prac-pet-info');
-  const synEl = document.getElementById('prac-syn-info');
   const feedBtn = document.getElementById('prac-feed-btn');
   const awkBtn = document.getElementById('prac-awaken-btn');
 
   if (pd) {
     const awkStr = h.petAwakening ? (' [' + h.petAwakening.icon + h.petAwakening.name + ']') : '';
-    infoEl.innerText = '🐾 1번 펫: ' + pd.icon + pd.name + ' (HP ' + h.petHp + '/' + h.petMaxHp + ' · +' + pd.dmg + ')' + awkStr;
+    infoEl.innerText = '🐾 1번 펫: ' + pd.icon + pd.name + ' (체력 ' + h.petHp + '/' + h.petMaxHp + ' · +' + pd.dmg + ')' + awkStr;
     feedBtn.disabled = (h.petHp >= h.petMaxHp);
-    feedBtn.innerText = '🍖 먹이 ' + (pd.feedCost || 10) + 'G (+10HP)';
+    feedBtn.innerText = '🍖 먹이 ' + (pd.feedCost || 10) + 'G (+10체력)';
     awkBtn.disabled = (h.petHp <= 0);
   } else {
     infoEl.innerText = '🐾 1번 펫: 없음';
     feedBtn.disabled = true;
     awkBtn.disabled = true;
-  }
-
-  if (!isTeamBattleMode()) {
-    synEl.innerText = '👥 4인 개인전 모드 (팀부활 비활성)';
-  } else {
-    const sameSyn = hasSameWeaponSynergy(h, activeHeroes);
-    synEl.innerText = sameSyn ? '🤝 동일무기 +15%' : '동일무기: 비활성';
   }
 }
 
@@ -3021,7 +3374,7 @@ function practiceFeedPet() { handleHostFeedPet(0); renderPracticePetPanel(); }
 function practiceRollAwaken() { handleHostAwakenPet(0); renderPracticePetPanel(); }
 
 function practiceToggleSameWeapon() {
-  if (!isTeamBattleMode()) { alert('동일무기 시너지는 8인 팀전 모드에서만 작동합니다.'); return; }
+  if (!isTeamBattleMode()) { alert('같은 무기 시너지는 8인 팀전에서만 작동합니다.'); return; }
   const h0 = activeHeroes[0], h1 = activeHeroes[1];
   if (!h0 || !h1) return;
   const wId = h0.weaponId || 'w_fire_2';
@@ -3057,8 +3410,8 @@ function practiceTriggerHiddenFinale() {
   const h = activeHeroes[0]; if (!h) return;
   if (!h.petId) { h.petId = 'p_dragon'; h.petHp = 125; h.petMaxHp = 125; }
   h.petAwakening = {
-    id: 'aw_divine', name: '신수 강림 (1%)', icon: '👑', hidden: true,
-    desc: '전체 적 광역 피해 + 체력 +20', extraElem: null
+    id: 'aw_divine', name: '전설 신수 (1%)', icon: '👑', hidden: true,
+    desc: '상대 전체 번개 피해 + 내 체력 +20', extraElem: null
   };
   h._newlyUpdatedInRound = true;
   h._gotHiddenInRound = true;
@@ -3252,8 +3605,11 @@ function animate3DLoop() {
         if (a.timer % 5 === 0) spawn3DExplosion(o.root.position.clone().add(new THREE.Vector3(0, 4.5, 0)), a.fxColor || 0xfffa65, 4, 0.45);
         if (a.timer >= 22) {
           a.phase = 'strike'; a.timer = 0;
-          if (a.motion === 'bolt' || a.motion === 'meteor') {
+          if (a.motion === 'bolt') {
             spawnLightning3D(a.targetPos);
+          } else if (a.motion === 'meteor') {
+            if (typeof spawnMeteorRock3D === 'function') spawnMeteorRock3D(a.targetPos);
+            else spawnLightning3D(a.targetPos);
           } else {
             const fxCol = a.fxColor || (a.motion === 'fire' ? 0xff4757 : (a.motion === 'ice' ? 0x00d2d3 : 0xfffa65));
             spawn3DExplosion(new THREE.Vector3(a.targetPos.x, 3.5, a.targetPos.z), fxCol, 48, 1.45);
@@ -3298,33 +3654,62 @@ function animate3DLoop() {
 
   if (typeof updateActivePetAnim === 'function') updateActivePetAnim(clock3D);
 
+  if (typeof meteorRocks3D !== 'undefined') {
+    for (let i = meteorRocks3D.length - 1; i >= 0; i--) {
+      const mr = meteorRocks3D[i];
+      mr.progress = Math.min(1, mr.progress + 0.045);
+      mr.mesh.position.lerpVectors(new THREE.Vector3(mr.target.x + 14, 42, mr.target.z + 10), mr.target, mr.progress);
+      mr.mesh.rotation.x += 0.25; mr.mesh.rotation.y += 0.2;
+      if (mr.progress % 0.15 < 0.05) spawn3DExplosion(mr.mesh.position, 0xff9f1a, 2, 0.4);
+      if (mr.progress >= 1 && !mr.didImpact) {
+        mr.didImpact = true;
+        spawn3DExplosion(mr.target, 0xff4757, 45, 1.5);
+        spawnShockwaveRing(mr.target, 0xff4757);
+        screenShakeTime = 24;
+      }
+      if (mr.progress >= 1) {
+        if (scene) { scene.remove(mr.mesh); disposeSceneTree(mr.mesh); }
+        meteorRocks3D.splice(i, 1);
+      }
+    }
+  }
+
+  if (typeof breathBeams3D !== 'undefined') {
+    for (let i = breathBeams3D.length - 1; i >= 0; i--) {
+      const bb = breathBeams3D[i];
+      bb.life -= 0.045;
+      bb.mesh.material.opacity = Math.max(0, bb.life * 2.0);
+      if (bb.life <= 0) { if (scene) { scene.remove(bb.mesh); disposeSceneTree(bb.mesh); } breathBeams3D.splice(i, 1); }
+    }
+  }
+
   for (let i = coinTrails3D.length - 1; i >= 0; i--) {
     const ct = coinTrails3D[i];
     ct.mesh.position.add(ct.vel); ct.vel.y -= 0.025;
     ct.mesh.rotation.y += ct.rotSpd; ct.mesh.rotation.z += ct.rotSpd * 0.5;
     ct.life -= 0.022; ct.mesh.scale.setScalar(Math.max(0.01, ct.life));
-    if (ct.life <= 0) { if (scene) scene.remove(ct.mesh); coinTrails3D.splice(i, 1); }
+    if (ct.life <= 0) { if (scene) { scene.remove(ct.mesh); disposeSceneTree(ct.mesh); } coinTrails3D.splice(i, 1); }
   }
   for (let i = particles3D.length - 1; i >= 0; i--) {
-    const p = particles3D[i]; p.mesh.position.add(p.vel); p.vel.y -= 0.03; p.life -= 0.026;
+    const p = particles3D[i]; p.mesh.position.add(p.vel); p.vel.y -= 0.022; p.life -= 0.026;
     p.mesh.scale.setScalar(Math.max(0.01, p.life));
-    if (p.life <= 0) { scene.remove(p.mesh); particles3D.splice(i, 1); }
+    if (p.life <= 0) { if (scene) { scene.remove(p.mesh); disposeSceneTree(p.mesh); } particles3D.splice(i, 1); }
   }
   for (let i = lightningBolts.length - 1; i >= 0; i--) {
     const lb = lightningBolts[i]; lb.life -= 0.055; lb.mesh.material.opacity = Math.max(0, lb.life);
-    if (lb.life <= 0) { scene.remove(lb.mesh); lightningBolts.splice(i, 1); }
+    if (lb.life <= 0) { if (scene) { scene.remove(lb.mesh); disposeSceneTree(lb.mesh); } lightningBolts.splice(i, 1); }
   }
   for (let i = sparkleRings.length - 1; i >= 0; i--) {
     const sr = sparkleRings[i]; sr.life -= 0.035; const sc = 1 + (1 - sr.life) * 2.5;
     sr.mesh.scale.set(sc, sc, sc); sr.mesh.material.opacity = Math.max(0, sr.life);
-    if (sr.life <= 0) { scene.remove(sr.mesh); sparkleRings.splice(i, 1); }
+    if (sr.life <= 0) { if (scene) { scene.remove(sr.mesh); disposeSceneTree(sr.mesh); } sparkleRings.splice(i, 1); }
   }
   if (typeof shockwaveRings !== 'undefined') {
     for (let i = shockwaveRings.length - 1; i >= 0; i--) {
       const sw = shockwaveRings[i]; sw.life -= 0.032;
       const sc = 1 + (1 - sw.life) * (sw.maxScale || 8.0);
       sw.mesh.scale.set(sc, sc, sc); sw.mesh.material.opacity = Math.max(0, sw.life);
-      if (sw.life <= 0) { scene.remove(sw.mesh); shockwaveRings.splice(i, 1); }
+      if (sw.life <= 0) { if (scene) { scene.remove(sw.mesh); disposeSceneTree(sw.mesh); } shockwaveRings.splice(i, 1); }
     }
   }
   if (screenShakeTime > 0 && camera) { screenShakeTime--; camera.position.x += (Math.random()-0.5)*1.0; camera.position.y += (Math.random()-0.5)*1.0; }
@@ -3389,7 +3774,9 @@ function startGame() {
   initAudio();
   const selEl = document.getElementById('init-steal-mode-select');
   hostStealMode = selEl ? selEl.value : 'steal';
-  for (let k in heroes3D) if (heroes3D[k].root && scene) scene.remove(heroes3D[k].root);
+  for (let k in heroes3D) {
+    if (heroes3D[k].root && scene) { scene.remove(heroes3D[k].root); disposeSceneTree(heroes3D[k].root); }
+  }
   heroes3D = {}; activeHeroes = []; queuedAttackShopOrders = []; recoilAnims = {}; usedQuizIdxSet = {};
 
   const is4P = (playerCountMode === 4);
@@ -3415,9 +3802,9 @@ function startGame() {
         hp: 150, maxHp: 150, atk: 12, gold: 20,
         isKO: false, ultUsed: false, doubleDice: false, sureCrit: false, hasShield: false,
         selfReviveUsed: false, teamReviveUsed: false,
-        statuses: [], _isCharred: false, _raiseHandUntil: 0,
+        _isCharred: false, _raiseHandUntil: 0,
         weaponId: null, accIds: [], petId: null, petHp: 0, petMaxHp: 0, petAwakening: null,
-        _newlyUpdatedInRound: false, _gotNewPetInRound: false, _gotHiddenInRound: false,
+        _newlyUpdatedInRound: false, _gotNewPetInRound: false, _gotHiddenInRound: false, _newItemLabelsInRound: [],
         custom: { skinColor: '#ffe0bd', hairColor: info.gender === 'F' ? '#6f4e37' : '#222831', hairStyle: info.gender === 'F' ? 'twin' : 'short' }
       };
       activeHeroes.push(hero);
@@ -3520,7 +3907,7 @@ function updateBattleUI() {
       card.className = 'hero-mini-card' + (h.idx === currentTurnHeroIdx ? ' cur-turn' : '') + (h.isKO ? ' ko-card' : '');
       card.innerHTML =
         '<div class="hm-top"><span><span class="conn-dot' + (isOnline ? ' online' : '') + '"></span>' + (h.idx === firstIdx ? '👑' : '') + (h.gender === 'F' ? '👧' : '👦') + ' ' + h.name + ' ' + elems + (h.isKO ? ' (기절)' : '') +
-          (sameSyn ? '<span class="syn-tag">🤝동일무기+15%</span>' : '') +
+          (sameSyn ? '<span class="syn-tag">🤝같은무기+15%</span>' : '') +
           (isCustomizing ? '<span class="customizing-tag">🎨 외형선택</span>' : '') +
           (qCnt > 0 ? '<span class="shop-queue-tag">⚡ 예약 ' + qCnt + '</span>' : '') +
         '</span><span>❤️ ' + h.hp + '/' + h.maxHp + '</span></div>' +
@@ -3541,7 +3928,7 @@ function updateBattleUI() {
 
 function updateConnDotsUI() { if (activeHeroes.length > 0) updateBattleUI(); }
 
-// ==================== 6) 턴 시작 (4인/8인 호환 · 화상 1회 발동 & 펫 체력 0 도망) ====================
+// ==================== 6) 턴 시작 (4인/8인 호환 · 펫 체력 0 도망) ====================
 function beginCurrentTurn() {
   const orderArr = getTurnOrderArray();
   const totalSlots = orderArr.length;
@@ -3578,22 +3965,6 @@ function beginCurrentTurn() {
     showBottomBanner('💨 ' + (fledPet ? (fledPet.icon + ' ' + fledPet.name) : '펫') + ' 도망', actH.name + ' 차례 시작과 함께 펫이 도망쳤습니다.', '#ff6b81');
     updateBattleUI();
     scheduleFx(function() { isActionBusy = false; hideBottomBanner(); showTurnPopup(); }, 1900);
-    return;
-  }
-
-  const burnSt = hasHeroStatus(actH, 'burn');
-  if (actH && !actH.isKO && burnSt) {
-    const bDmg = burnSt.value || 10;
-    removeHeroStatus(actH, 'burn');
-    actH.hp = Math.max(0, actH.hp - bDmg);
-    if (actH.hp <= 0) actH.isKO = true;
-    recoilAnims[actH.idx] = { timer: 0 };
-    isActionBusy = true; playSFX('attack'); focusCameraOnHero(actH.idx, true);
-    spawn3DExplosion(new THREE.Vector3(actH.worldPos.x, 3.0, actH.worldPos.z), 0xff4757, 26, 1.05);
-    if (typeof spawnShockwaveRing === 'function') spawnShockwaveRing(actH.worldPos, 0xff4757);
-    showBottomBanner('🔥 ' + actH.name + ' [화상] 피해 -' + bDmg, actH.isKO ? (actH.name + ' 기절!') : ('남은 체력: ' + actH.hp + '/' + actH.maxHp + ' · 화상 해제'), '#ff4757');
-    updateBattleUI();
-    scheduleFx(function() { isActionBusy = false; hideBottomBanner(); showTurnPopup(); }, 1800);
     return;
   }
 
@@ -3677,7 +4048,7 @@ function useUltimateSkill(skillType) {
   let title = '🌟 ' + h.name + ' 필살기!', sub = '';
   if (skillType === 'double_dice') { h.doubleDice = true; sub = '주사위 점수 2배'; }
   else if (skillType === 'heal_40') { h.hp = Math.min(h.maxHp, h.hp + 60); sub = '체력 +60 회복'; }
-  else if (skillType === 'sure_crit') { h.sureCrit = true; sub = '이번 공격 1.6배 치명타'; }
+  else if (skillType === 'sure_crit') { h.sureCrit = true; sub = '이번 공격 1.45배 강한 공격'; }
   else if (skillType === 'meteor_all') {
     sub = '상대 전체 -24 피해';
     activeHeroes.forEach(function(e) {
@@ -3784,7 +4155,7 @@ function judgeStealQuiz(isCorrect) {
 }
 function cancelStealAndNextTurn() { document.getElementById('quiz-modal').style.display = 'none'; hostStealState = null; advanceToNextTurn(); }
 
-// ==================== 8) 공격 · 상성 · 동일무기 · 상태이상 · 펫 동행 공격 ====================
+// ==================== 8) 공격 · 상성 · 같은무기 · 펫 동행 공격(10종 모션 & 각성) ====================
 function executeDeployAndAttack(act) {
   const h = activeHeroes[currentActingHeroIdx], target = activeHeroes[act.targetHeroIdx];
   if (!h || !target || !isEnemyHero(h, target)) { finishHeroTurn(); return; }
@@ -3798,22 +4169,13 @@ function executeDeployAndAttack(act) {
   const bestElem = pickBestElementForTarget(h, target), em = getElemMeta(bestElem.elem), elemMult = bestElem.mult;
   const sameSyn = hasSameWeaponSynergy(h, activeHeroes), synMult = sameSyn ? 1.15 : 1.0;
 
-  const myShock = hasHeroStatus(h, 'shock'), shockBonus = myShock ? ((myShock.value || 20) / 100) : 0; if (myShock) removeHeroStatus(h, 'shock');
-  const myChill = hasHeroStatus(h, 'chill'), chillPenalty = myChill ? (myChill.value || 6) : 0; if (myChill) removeHeroStatus(h, 'chill');
-  const myCrush = hasHeroStatus(h, 'crush'), crushPen = myCrush ? (myCrush.value || 9) : 0; if (myCrush) removeHeroStatus(h, 'crush');
+  const isCrit = h.sureCrit || (Math.random() < (0.14 + (wp ? wp.crit : 0))); h.sureCrit = false;
+  const defInfo = getHeroDefenseSummary(target);
+  const critMult = defInfo.hasHorns ? 1.75 : 1.45;
+  const dodged = (!target.hasShield && Math.random() < defInfo.dodgeChance);
+  const finalDmg = dodged ? 0 : Math.max(3, Math.round(h.atk * (isCrit ? critMult : 1.0) * elemMult * synMult * (1 - defInfo.pctDef)) - defInfo.fixedDef);
 
-  const isCrit = h.sureCrit || (Math.random() < (0.14 + (wp ? wp.crit : 0) + shockBonus)); h.sureCrit = false;
-  const hasHorns = h.accIds && h.accIds.indexOf('a_horns') !== -1;
-  const baseAtkVal = Math.max(1, h.atk - chillPenalty);
-
-  let fixedDef = 0, pctDef = 0, dodgeChance = 0;
-  (target.accIds || []).forEach(function(aid) { const a = getShopItemById(aid); if (a) { fixedDef += (a.def || 0); pctDef += (a.pctDef || 0); dodgeChance += (a.dodge || 0); } });
-  pctDef = Math.min(0.65, pctDef);
-  const effFixedDef = Math.max(0, fixedDef - crushPen);
-  const dodged = (!target.hasShield && Math.random() < dodgeChance);
-  const finalDmg = dodged ? 0 : Math.max(3, Math.round(baseAtkVal * (isCrit ? (hasHorns ? 1.75 : 1.45) : 1.0) * elemMult * synMult * (1 - pctDef)) - effFixedDef + crushPen);
-
-  const elemNote = (elemMult > 1 ? (' [' + em.icon + em.name + ' 유리 +20%]') : (elemMult < 1 ? (' [' + em.icon + em.name + ' 불리 -20%]') : (' [' + em.icon + em.name + ']'))) + (sameSyn ? ' [🤝동일무기 +15%]' : '');
+  const elemNote = (elemMult > 1 ? (' [' + em.icon + em.name + ' 유리 +20%]') : (elemMult < 1 ? (' [' + em.icon + em.name + ' 불리 -20%]') : (' [' + em.icon + em.name + ']'))) + (sameSyn ? ' [🤝같은무기 +15%]' : '');
   showBottomBanner('⚔️ ' + h.name + ' → ' + target.name + ' 공격' + elemNote, '', em.cssColor || h.teamColor);
   focusCameraOnBattle(h.idx, target.idx);
 
@@ -3829,7 +4191,7 @@ function executeDeployAndAttack(act) {
     const pm = atkObj3D.petSlot.children[0];
     const runStartLocal = pm.position.clone();
     const runSideLocal = new THREE.Vector3(-3.8, 0, -4.2);
-    const sideOffset = (pet.style === 'breath') ? 4.2 : 3.2;
+    const sideOffset = (pet.style === 'breath') ? 4.5 : 3.2;
     const worldSideHit = new THREE.Vector3(tPos.x + (dir.z * sideOffset) - (dir.x * 1.4), 1.2, tPos.z - (dir.x * sideOffset) - (dir.z * 1.4));
     const strikeSideLocal = atkObj3D.petSlot.worldToLocal(worldSideHit.clone());
 
@@ -3847,7 +4209,7 @@ function executeDeployAndAttack(act) {
         h.petHp = Math.max(0, h.petHp - 10);
         target.hp = Math.max(0, target.hp - petDmg);
         if (target.hp <= 0) { target.isKO = true; playSFX('ko'); } else playSFX('attack');
-        if (awk && awk.id === 'aw_frost') addHeroStatus(target, 'chill', 8);
+        if (awk && awk.id === 'aw_heal') h.hp = Math.min(h.maxHp, h.hp + 12);
         if (awk && awk.id === 'aw_gold') h.gold += 15;
         if (awk && awk.id === 'aw_divine') {
           h.hp = Math.min(h.maxHp, h.hp + 20);
@@ -3860,7 +4222,7 @@ function executeDeployAndAttack(act) {
         }
         spawn3DExplosion(new THREE.Vector3(worldSideHit.x, 3, worldSideHit.z), pet.color, 36, 1.3);
         if (typeof spawnShockwaveRing === 'function') spawnShockwaveRing(worldSideHit, pet.color);
-        showBottomBanner(h.name + ' 펫 ' + pet.icon + pet.name + ' → ' + target.name + ' -' + petDmg, '펫 체력: ' + h.petHp + '/' + h.petMaxHp, '#ffa502');
+        showBottomBanner(h.name + ' 펫 ' + pet.icon + pet.name + ' → ' + target.name + ' -' + petDmg + ' 피해', '펫 체력: ' + h.petHp + '/' + h.petMaxHp, '#ffa502');
         updateBattleUI();
       },
       onComplete: function() { finishHeroTurn(); }
@@ -3877,18 +4239,12 @@ function executeDeployAndAttack(act) {
       if (!target.hasShield && !dodged && target.petAwakening && target.petAwakening.id === 'aw_guard' && target.petHp > 0 && tPet) {
         dmgToApply = Math.max(2, Math.round(dmgToApply * 0.65)); target.petHp = Math.max(0, target.petHp - 6); playSFX('shop');
       }
-      if (target.hasShield) { target.hasShield = false; playSFX('shop'); showBottomBanner('🔮 ' + target.name + ' 마법 보호막 방어', '공격을 방어했습니다.', '#00d2d3'); }
-      else if (dodged) { playSFX('shop'); showBottomBanner('💨 ' + target.name + ' 회피 성공', '', '#2ed573'); }
+      if (target.hasShield) { target.hasShield = false; playSFX('shop'); showBottomBanner('🔮 ' + target.name + ' 마법 보호막 방어', '공격을 막아냈습니다.', '#00d2d3'); }
+      else if (dodged) { playSFX('shop'); showBottomBanner('💨 ' + target.name + ' 피하기 성공', '', '#2ed573'); }
       else {
         target.hp = Math.max(0, target.hp - dmgToApply); if (target.hp <= 0) { target.isKO = true; playSFX('ko'); }
-        if (wp && !target.isKO) {
-          if (wp.burnDmg > 0) addHeroStatus(target, 'burn', wp.burnDmg);
-          if (wp.chillVal > 0) addHeroStatus(target, 'chill', wp.chillVal);
-          if (wp.shockCrit > 0) addHeroStatus(target, 'shock', Math.round(wp.shockCrit * 100));
-          if (wp.crushPen > 0) addHeroStatus(target, 'crush', wp.crushPen);
-        }
         if ((wp && (wp.motion === 'bolt' || wp.motion === 'meteor'))) setCharredTint(target.idx, true);
-        showBottomBanner((isCrit ? '⚡ 치명타! ' : '💥 ') + h.name + ' → ' + target.name + ' -' + dmgToApply + elemNote, target.isKO ? (target.name + ' 기절') : ('남은 체력: ' + target.hp + '/' + target.maxHp), '#ff4757');
+        showBottomBanner((isCrit ? '⚡ 강한 공격! ' : '💥 ') + h.name + ' → ' + target.name + ' -' + dmgToApply + ' 피해' + elemNote, target.isKO ? (target.name + ' 기절') : ('남은 체력: ' + target.hp + '/' + target.maxHp), '#ff4757');
       }
       updateBattleUI();
     },
@@ -3917,7 +4273,13 @@ function advanceToNextTurn() {
   beginCurrentTurn();
 }
 
-// ==================== 9) 즉시 적용 vs 미니게임 뒤 몰아발동 · 쇼케이스 ====================
+// ==================== 9) 즉시 적용 vs 미니게임 뒤 몰아발동 · 스킬모션 먼저 ➔ 쇼케이스 맨 나중 ====================
+function addRoundHighlightLabel(h, label) {
+  if (!h) return;
+  if (!Array.isArray(h._newItemLabelsInRound)) h._newItemLabelsInRound = [];
+  if (h._newItemLabelsInRound.indexOf(label) === -1) h._newItemLabelsInRound.push(label);
+}
+
 function handleHostShopOrder(order) {
   if (appRole !== 'host' && appRole !== 'practice') return;
   const h = activeHeroes[order.heroIdx], it = getShopItemById(order.itemId);
@@ -3926,16 +4288,18 @@ function handleHostShopOrder(order) {
   if (!it.needTarget) {
     if (it.id === 'i_self_revive') {
       if (!h.isKO || !canUseSelfRevive(h, activeHeroes)) return;
-      h.gold -= it.cost; h.selfReviveUsed = true; h.isKO = false; h.hp = 80; h._newlyUpdatedInRound = true;
+      h.gold -= it.cost; h.selfReviveUsed = true; h.isKO = false; h.hp = 80;
+      h._newlyUpdatedInRound = true; addRoundHighlightLabel(h, '✨ 혼자 부활');
       playSFX('golden'); focusCameraOnHero(h.idx, true);
       spawn3DExplosion(new THREE.Vector3(h.worldPos.x, 4.0, h.worldPos.z), 0x55efc4, 34, 1.1);
-      showBottomBanner('✨ ' + h.name + ' 자가 부활!', '체력 80으로 부활', '#20bf6b'); updateBattleUI(); return;
+      showBottomBanner('✨ ' + h.name + ' 혼자 부활!', '체력 80으로 부활', '#20bf6b'); updateBattleUI(); return;
     }
     if (it.id === 'i_revive') {
       if (!isTeamBattleMode()) return;
       const mate = activeHeroes.find(function(x){ return x.teamIdx === h.teamIdx && x.idx !== h.idx && x.isKO; });
       if (!mate || !canUseTeamRevive(h, activeHeroes)) return;
-      h.gold -= it.cost; mate.teamReviveUsed = true; mate.isKO = false; mate.hp = 80; mate._newlyUpdatedInRound = true;
+      h.gold -= it.cost; mate.teamReviveUsed = true; mate.isKO = false; mate.hp = 80;
+      mate._newlyUpdatedInRound = true; addRoundHighlightLabel(mate, '🕊️ 팀원 부활');
       playSFX('golden'); focusCameraOnHero(mate.idx, true);
       spawn3DExplosion(new THREE.Vector3(mate.worldPos.x, 4.0, mate.worldPos.z), 0xfffa65, 36, 1.15);
       showBottomBanner('🕊️ ' + mate.name + ' 팀원 부활!', h.name + '의 성수로 체력 80 부활', '#ffd32a'); updateBattleUI(); return;
@@ -3943,11 +4307,31 @@ function handleHostShopOrder(order) {
 
     if (h.isKO) return;
     h.gold -= it.cost; h._newlyUpdatedInRound = true;
-    if (it.tab === 'weapon') { const oldW = h.weaponId ? getWeaponDataById(h.weaponId) : null; if (oldW) h.atk -= oldW.atk; h.weaponId = it.id; h.atk += it.atk; playSFX('shop'); showBottomBanner('⚔️ ' + h.name + ' 무기 장착', it.icon + ' ' + it.name, '#ffa502'); }
-    else if (it.tab === 'acc') { if (h.accIds.indexOf(it.id) === -1) h.accIds.push(it.id); playSFX('shop'); showBottomBanner('🛡️ ' + h.name + ' 장신구 착용', it.icon + ' ' + it.name, '#00d2d3'); }
-    else if (it.tab === 'pet') { h.petId = it.id; h.petHp = it.maxHp; h.petMaxHp = it.maxHp; h.petAwakening = null; h._gotNewPetInRound = true; playSFX('golden'); showBottomBanner('🐾 ' + h.name + ' 새 펫 영입', it.icon + ' ' + it.name, '#ffd32a'); }
-    else if (it.id === 'i_heal1' || it.id === 'i_heal2') { const heal = it.id === 'i_heal2' ? 115 : 60; h.hp = Math.min(h.maxHp, h.hp + heal); playSFX('shop'); showBottomBanner('💖 ' + h.name + ' 체력 +' + heal + ' 회복', '현재 체력 ' + h.hp + '/' + h.maxHp, '#2ed573'); }
-    else if (it.id === 'i_shield') { h.hasShield = true; playSFX('shop'); showBottomBanner('🔮 ' + h.name + ' 보호막 생성', '다음 공격·스킬 1회 완전 방어', '#00a8ff'); }
+    if (it.tab === 'weapon') {
+      const oldW = h.weaponId ? getWeaponDataById(h.weaponId) : null;
+      if (oldW) h.atk -= oldW.atk;
+      h.weaponId = it.id; h.atk += it.atk;
+      addRoundHighlightLabel(h, it.icon + ' ' + it.name);
+      playSFX('shop'); showBottomBanner('⚔️ ' + h.name + ' 무기 장착', it.icon + ' ' + it.name, '#ffa502');
+    } else if (it.tab === 'acc') {
+      if (h.accIds.indexOf(it.id) === -1) h.accIds.push(it.id);
+      addRoundHighlightLabel(h, it.icon + ' ' + it.name);
+      playSFX('shop'); showBottomBanner('🛡️ ' + h.name + ' 장신구 착용', it.icon + ' ' + it.name, '#00d2d3');
+    } else if (it.tab === 'pet') {
+      h.petId = it.id; h.petHp = it.maxHp; h.petMaxHp = it.maxHp; h.petAwakening = null;
+      h._gotNewPetInRound = true;
+      addRoundHighlightLabel(h, '새 펫 ' + it.icon + it.name);
+      playSFX('golden'); showBottomBanner('🐾 ' + h.name + ' 새 펫 영입', it.icon + ' ' + it.name, '#ffd32a');
+    } else if (it.id === 'i_heal1' || it.id === 'i_heal2') {
+      const heal = it.id === 'i_heal2' ? 115 : 60;
+      h.hp = Math.min(h.maxHp, h.hp + heal);
+      addRoundHighlightLabel(h, it.icon + ' 체력 +' + heal);
+      playSFX('shop'); showBottomBanner('💖 ' + h.name + ' 체력 +' + heal + ' 회복', '현재 체력 ' + h.hp + '/' + h.maxHp, '#2ed573');
+    } else if (it.id === 'i_shield') {
+      h.hasShield = true;
+      addRoundHighlightLabel(h, '🔮 마법 보호막');
+      playSFX('shop'); showBottomBanner('🔮 ' + h.name + ' 보호막 생성', '다음 상대 공격 1회 방어', '#00a8ff');
+    }
     updateBattleUI(); return;
   }
 
@@ -3957,16 +4341,24 @@ function handleHostShopOrder(order) {
   playSFX('shop'); updateBattleUI();
 }
 
+// 스킬 동작을 먼저 100% 수행한 뒤 쇼케이스를 맨 마지막에 띄움
 function runPostMiniGameEffectsThenShowcase(onAllDone) {
   const batchToRun = queuedAttackShopOrders.slice();
   queuedAttackShopOrders = [];
-  if (batchToRun.length === 0) { openSplit8Showcase(onAllDone); return; }
+  if (batchToRun.length === 0) {
+    openSplit8Showcase(onAllDone);
+    return;
+  }
 
   hostGamePhase = 'settling_shop'; syncStateToFirebase(); isActionBusy = true; updateBattleUI();
   playSFX('buzzer');
-  showBottomBanner('⚡ 미니게임 종료! 스킬·도둑질 몰아발동', '예약된 공격·탈취 스킬 ' + batchToRun.length + '건이 순서대로 발동합니다.', '#ff9f1a');
+  showBottomBanner('⚡ 미니게임 종료! 스킬 동작 먼저 진행', '예약된 스킬·소매치기 ' + batchToRun.length + '건이 끝난 뒤 쇼케이스가 열립니다.', '#ff9f1a');
+
   const runBatch = function() {
-    playNextQueuedAttackStep(batchToRun, 0, function() { isActionBusy = false; setSkipButton(false, null); hideBottomBanner(); resetCameraView(); openSplit8Showcase(onAllDone); });
+    playNextQueuedAttackStep(batchToRun, 0, function() {
+      isActionBusy = false; setSkipButton(false, null); hideBottomBanner(); resetCameraView();
+      openSplit8Showcase(onAllDone);
+    });
   };
   setSkipButton(true, runBatch); scheduleFx(runBatch, 1800);
 }
@@ -3985,11 +4377,11 @@ function playNextQueuedAttackStep(list, idx, onFinishedAll) {
   focusCameraOnHero(h.idx, true); triggerRaiseHandMotion(h.idx, 2000); playSFX('ult');
   spawnSparkleRing(new THREE.Vector3(h.worldPos.x, 0.5, h.worldPos.z));
 
-  showBottomBanner(isSecret ? '🥷 은밀한 움직임 포착' : ('⚡ ' + h.name + ' → ' + t.name), isSecret ? '금화 주머니를 노리는 손길이 움직입니다...' : (it.icon + ' ' + it.name), isSecret ? '#a55eea' : '#ff9f1a');
+  showBottomBanner(isSecret ? '🥷 은밀한 소매치기 접근 중' : ('⚡ ' + h.name + ' → ' + t.name), isSecret ? '상대 주머니에서 금화를 노립니다...' : (it.icon + ' ' + it.name), isSecret ? '#a55eea' : '#ff9f1a');
 
   scheduleFx(function() {
     focusCameraOnHero(t.idx, true);
-    showBottomBanner('🎯 대상: ' + t.name, isSecret ? '금화가 흔들립니다...' : (it.icon + ' ' + it.name + ' 조준 중...'), '#ff4757');
+    showBottomBanner('🎯 대상: ' + t.name, isSecret ? '주머니에서 금화가 쏟아집니다!' : (it.icon + ' ' + it.name + ' 발동 중...'), '#ff4757');
 
     scheduleFx(function() {
       let rTitle = '', rSub = '', rCol = '#ff4757';
@@ -3997,30 +4389,35 @@ function playNextQueuedAttackStep(list, idx, onFinishedAll) {
         const st = Math.min(35, t.gold); t.gold -= st; h.gold += st; playSFX('buzzer');
         if (typeof spawnStealCoins3D === 'function') spawnStealCoins3D(t.worldPos);
         recoilAnims[t.idx] = { timer: 0 };
-        rTitle = '💰 ' + t.name + ' 금화 -' + st + 'G 탈취!'; rSub = '누군가 금화 35G를 훔쳐 달아났습니다!'; rCol = '#ffd32a';
+        rTitle = '💰 ' + t.name + ' 주머니에서 금화 -' + st + 'G!'; rSub = '주머니에서 금화가 떨어져 ' + h.name + '에게 갔습니다!'; rCol = '#ffd32a';
       } else if (t.hasShield) {
         t.hasShield = false; playSFX('shop'); spawnSparkleRing(new THREE.Vector3(t.worldPos.x, 0.5, t.worldPos.z));
         rTitle = '🔮 ' + t.name + ' 보호막 방어'; rSub = it.name + ' 막아냄'; rCol = '#00d2d3';
       } else if (it.id === 'i_zap') {
         t.hp = Math.max(0, t.hp - 45); if (t.hp <= 0) t.isKO = true; recoilAnims[t.idx] = { timer: 0 }; spawnLightning3D(t.worldPos); setCharredTint(t.idx, true);
-        rTitle = '⚡ ' + t.name + ' -45 피해'; rSub = '남은 체력: ' + t.hp + '/' + t.maxHp;
+        rTitle = '⚡ ' + t.name + ' 깜짝 번개 -45 피해'; rSub = '남은 체력: ' + t.hp + '/' + t.maxHp;
       } else if (it.id === 'i_meteor') {
-        t.hp = Math.max(0, t.hp - 80); if (t.hp <= 0) t.isKO = true; recoilAnims[t.idx] = { timer: 0 }; spawnLightning3D(t.worldPos); setCharredTint(t.idx, true);
-        rTitle = '☄️ ' + t.name + ' -80 피해'; rSub = '남은 체력: ' + t.hp + '/' + t.maxHp;
+        t.hp = Math.max(0, t.hp - 80); if (t.hp <= 0) t.isKO = true; recoilAnims[t.idx] = { timer: 0 };
+        if (typeof spawnMeteorRock3D === 'function') spawnMeteorRock3D(t.worldPos);
+        else spawnLightning3D(t.worldPos);
+        setCharredTint(t.idx, true);
+        rTitle = '☄️ ' + t.name + ' 거대 운석 -80 피해'; rSub = '남은 체력: ' + t.hp + '/' + t.maxHp;
       } else if (it.id === 'i_poison') {
         activeHeroes.forEach(function(e) {
           if (e.teamIdx === t.teamIdx && !e.isKO) {
             e.hp = Math.max(0, e.hp - 35); if (e.hp <= 0) e.isKO = true; recoilAnims[e.idx] = { timer: 0 };
-            spawn3DExplosion(new THREE.Vector3(e.worldPos.x, 3.2, e.worldPos.z), 0x8854d0, 34, 1.2); setCharredTint(e.idx, true);
+            if (typeof spawnPoisonCloud3D === 'function') spawnPoisonCloud3D(e.worldPos);
+            else spawn3DExplosion(new THREE.Vector3(e.worldPos.x, 3.2, e.worldPos.z), 0x8e44ad, 34, 1.2);
           }
         });
-        playSFX('critical'); rTitle = '☠️ ' + t.teamName + ' 독안개 -35'; rSub = '대상 진영 적용'; rCol = '#8854d0';
+        rTitle = '☠️ ' + t.teamName + ' 독안개 구름 -35 피해'; rSub = '보라·초록 독안개가 퍼졌습니다!'; rCol = '#8e44ad';
       }
-      showBottomBanner(rTitle, rSub, rCol); updateBattleUI(); scheduleFx(advanceNext, 2000);
-    }, 2000);
-  }, 1300);
+      showBottomBanner(rTitle, rSub, rCol); updateBattleUI(); scheduleFx(advanceNext, 2100);
+    }, 1800);
+  }, 1200);
 }
 
+// ==================== 쇼케이스 (신규 획득 항목 하단 강조 표시) ====================
 function openSplit8Showcase(onDone) {
   onRoundAdvanceAfterShowcase = onDone || null;
   hostGamePhase = 'split8_showcase'; split8Active3D = true;
@@ -4040,7 +4437,9 @@ function openSplit8Showcase(onDone) {
     const pet = (h.petId && h.petHp > 0) ? getPetDataById(h.petId) : null;
     const awk = h.petAwakening || null;
     const isLowHp = (!h.isKO && h.hp <= h.maxHp * 0.35);
-    const isExcited = Boolean(h._newlyUpdatedInRound || h._gotNewPetInRound || awk);
+    const newLabels = Array.isArray(h._newItemLabelsInRound) ? h._newItemLabelsInRound.slice() : [];
+    if (awk && h._newlyUpdatedInRound) newLabels.push('각성 ' + awk.icon + awk.name);
+    const isExcited = Boolean(h._newlyUpdatedInRound || h._gotNewPetInRound || newLabels.length > 0);
     if (awk && awk.hidden && h._gotHiddenInRound) hiddenHeroes.push({ hero: h, awk: awk });
 
     const cell = document.createElement('div');
@@ -4048,10 +4447,20 @@ function openSplit8Showcase(onDone) {
     cell.className = 's8-cell' + (isExcited ? ' has-update' : '');
     cell.style.borderColor = isExcited ? '#00d2d3' : h.teamColor;
     const revMax = isTeamBattleMode() ? 2 : 1;
-    const eqText = [wp ? (wp.icon + wp.name) : '기본무기', pet ? (pet.icon + pet.name + (h._gotNewPetInRound ? '(합류)' : '')) : '펫없음', awk ? (awk.icon + awk.name) : '', '부활 ' + getUsedReviveCount(h, activeHeroes) + '/' + revMax].filter(Boolean).join(' · ');
+    const eqText = [
+      wp ? (wp.icon + wp.name) : '기본맨손',
+      pet ? (pet.icon + pet.name) : '펫없음',
+      awk ? (awk.icon + awk.name) : '',
+      '부활 ' + getUsedReviveCount(h, activeHeroes) + '/' + revMax
+    ].filter(Boolean).join(' · ');
+
+    const newBadgeHtml = newLabels.length > 0
+      ? ('<br><span class="s8-new-highlight">✨ NEW: ' + newLabels.join(', ') + '</span>')
+      : '';
+
     cell.innerHTML =
-      '<div class="s8-name-tag"><span style="color:' + h.teamColor + ';">' + (idx + 1) + '번 ' + h.name + '</span><span style="font-size:13px;">' + (isLowHp ? '😥 위기' : (isExcited ? '🤩 신남!' : '🙂 활기')) + '</span></div>' +
-      '<div class="s8-badges">' + eqText + '</div>';
+      '<div class="s8-name-tag"><span style="color:' + h.teamColor + ';">' + (idx + 1) + '번 ' + h.name + '</span><span style="font-size:13px;">' + (isLowHp ? '😥 위기' : (isExcited ? '🤩 새장비!' : '🙂 활기')) + '</span></div>' +
+      '<div class="s8-badges">' + eqText + newBadgeHtml + '</div>';
     grid.appendChild(cell);
   });
 
@@ -4071,7 +4480,12 @@ function openSplit8Showcase(onDone) {
 function closeSplit8AndNextRound() {
   actionTimers.forEach(function(id){ clearTimeout(id); }); actionTimers = [];
   split8Active3D = false; destroySplit8IndependentScenes();
-  activeHeroes.forEach(function(h) { h._newlyUpdatedInRound = false; h._gotNewPetInRound = false; h._gotHiddenInRound = false; });
+  activeHeroes.forEach(function(h) {
+    h._newlyUpdatedInRound = false;
+    h._gotNewPetInRound = false;
+    h._gotHiddenInRound = false;
+    h._newItemLabelsInRound = [];
+  });
   document.getElementById('s8-hidden-banner').style.display = 'none';
   document.getElementById('split8-showcase-overlay').style.display = 'none';
   renderTeamsHud();
@@ -4083,36 +4497,33 @@ function closeSplit8AndNextRound() {
 </script>
 <!-- ==================== [히어로 배틀 6부작 중 4부 끝! 바로 아래 줄에 5부 코드를 이어 붙여넣으세요] ==================== -->
 <script>
-// ==================== 5부 스크립트: 4인 호환 미니게임 전체 엔진 · 결과 정산 · 최종 순위 · 문제 은행 관리 ====================
+// ==================== 5부 스크립트: 반응속도 제외 & 다른그림찾기 강화 4인호환 미니게임 엔진 · 결과 정산 · 최종 순위 · 문제 은행 ====================
 const MINI_GAMES_POOL = [
-  { gameType: 'speed_short', title: '⌨️ 30초 스피드 단답형 퀴즈', desc: '30초 안에 띄어쓰기까지 정확히 입력하세요. 빠를수록 골드 UP · 오답/미제출은 -20G입니다.' },
   { gameType: 'spot_diff',   title: '🔍 다른그림찾기 (16칸)',     desc: '왼쪽과 오른쪽 판을 비교해 다른 칸 번호(1~16)를 가장 빠르게 찾으세요!' },
-  { gameType: 'cham',        title: '👈👉 참참참 대결 (상대 매칭)', desc: '배정된 대결 상대와 방향이 같으면 공격자 성공(+65G), 다르면 수비자 성공(+65G)!' },
+  { gameType: 'speed_short', title: '⌨️ 30초 스피드 단답형 퀴즈', desc: '30초 안에 띄어쓰기까지 정확히 입력하세요. 빠를수록 골드 UP · 오답/미제출은 -20G입니다.' },
+  { gameType: 'cham',        title: '👈👉 참참참 대결 (상대 매칭)', desc: '배정된 대결 상대와 방향이 같으면 성공(+65G)!' },
   { gameType: 'tug',         title: '💪 광클 줄다리기 (10초)',     desc: '10초 동안 가장 많이 누른 순서대로 골드를 받습니다.' },
   { gameType: 'nunchi',      title: '👀 눈치게임 (1~6번)',         desc: '다른 플레이어와 번호가 겹치지 않으면 +60G, 겹치면 +15G를 받습니다.' },
   { gameType: 'rps',         title: '✌️ 가위바위보 대결',          desc: '가위·바위·보 중 하나를 고르세요. 겹치지 않으면 +60G, 겹치면 +15G입니다.' },
-  { gameType: 'math_speed',  title: '🧮 암산 스피드 (5문제)',       desc: '덧셈 5문제를 가장 빠르게 푼 순서대로 골드를 받습니다.' },
-  { gameType: 'reaction',    title: '⚡ 반응속도 대결',             desc: '초록불이 켜지자마자 가장 빨리 누른 순서대로 골드를 받습니다.' }
+  { gameType: 'math_speed',  title: '🧮 암산 스피드 (5문제)',       desc: '덧셈 5문제를 가장 빠르게 푼 순서대로 골드를 받습니다.' }
 ];
 
 const SPOT_ICON_SETS = [
   ['🍎', '🍊', '🍋', '🍇', '🍓', '🍒', '🥝', '🍍'],
   ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼'],
   ['⚽', '🏀', '🏈', '⚾', '🎾', '🏐', '🎱', '🏓'],
-  ['🌞', '🌙', '⭐', '⚡', '🔥', '💧', '❄️', '🌈']
+  ['🌞', '🌙', '⭐', '🌸', '🍀', '💎', '🎈', '🔔']
 ];
 
 let miniGameCount = 0;
 let duelRepToggle = 0;
 let usedSpeedShortIdxSet = {};
 let evTimer = null;
-let evReactTimer = null;
 let duelStrikeTimers = {};
 let mgrCurrentTab = 'normal';
 
 function clearMiniTimers() {
   if (evTimer) { clearInterval(evTimer); evTimer = null; }
-  if (evReactTimer) { clearTimeout(evReactTimer); evReactTimer = null; }
   for (let k in duelStrikeTimers) { clearTimeout(duelStrikeTimers[k]); }
   duelStrikeTimers = {};
 }
@@ -4160,7 +4571,6 @@ function generateSpotDiffPuzzle() {
 function buildRandomChamMatchMap(heroesArr) {
   const list = (heroesArr || []).map(function(h){ return h.idx; }).slice();
   if (!isTeamBattleMode() && list.length === 4) {
-    // 4인 개인전은 2쌍(0↔1, 2↔3) 1:1 매칭으로 명확히 구성
     const basePairs = [[0, 1], [2, 3]];
     if (Math.random() < 0.5) { basePairs[0].reverse(); basePairs[1].reverse(); }
     const map4 = {};
@@ -4199,7 +4609,7 @@ function startSpeedShortEvent(isPracticeTest) {
   hostActiveEvent = {
     id: evId, stage: 'ready', gameType: 'speed_short',
     title: '⌨️ 30초 스피드 단답형 퀴즈',
-    desc: '띄어쓰기까지 정확히 일치해야 정답입니다. 빠를수록 골드 UP · 오답/미제출은 -20G입니다.',
+    desc: '띄어쓰기까지 정확히 입력하세요. 빠를수록 골드 UP · 오답/미제출은 -20G입니다.',
     shortQuiz: { q: sq[0], ans: sq[1] },
     startedAt: 0, timeLeft: 30, winnerIds: [], resultsMap: {}
   };
@@ -4234,8 +4644,8 @@ function openRoundMiniGame(isReroll, forcedType) {
       gameType: 'duel4',
       title: '⚔️ 4인 결투 (22초)',
       desc: isTeamBattleMode()
-        ? '4팀 대표 4인 실시간 결투! 회피 쿨 3초 · 14초 이하 독가스(초당 -12)'
-        : '4인 개인전 전원 결투! 회피 쿨 3초 · 14초 이하 독가스(초당 -12)'
+        ? '4팀 대표 4인 실시간 결투! 피하기 쿨 3초 · 14초 이하 독가스(초당 -12)'
+        : '4인 개인전 전원 결투! 피하기 쿨 3초 · 14초 이하 독가스(초당 -12)'
     };
   } else if (forcedType === 'speed_short') {
     startSpeedShortEvent(false);
@@ -4243,14 +4653,14 @@ function openRoundMiniGame(isReroll, forcedType) {
   } else if (forcedType) {
     picked = MINI_GAMES_POOL.find(function(m){ return m.gameType === forcedType; }) || MINI_GAMES_POOL[0];
   } else {
-    if (!isReroll && miniGameCount % 2 === 1 && speedShortQuizBank && speedShortQuizBank.length > 0) {
+    if (!isReroll && miniGameCount % 3 === 1) {
+      picked = MINI_GAMES_POOL.find(function(m){ return m.gameType === 'spot_diff'; });
+    } else if (!isReroll && miniGameCount % 2 === 1 && speedShortQuizBank && speedShortQuizBank.length > 0) {
       startSpeedShortEvent(false);
       return;
-    }
-    picked = MINI_GAMES_POOL[Math.floor(Math.random() * MINI_GAMES_POOL.length)];
-    if (picked.gameType === 'speed_short') {
-      startSpeedShortEvent(false);
-      return;
+    } else {
+      picked = MINI_GAMES_POOL[Math.floor(Math.random() * MINI_GAMES_POOL.length)];
+      if (picked.gameType === 'speed_short') { startSpeedShortEvent(false); return; }
     }
   }
 
@@ -4286,7 +4696,7 @@ function openRoundMiniGame(isReroll, forcedType) {
     id: evId, stage: 'ready', gameType: picked.gameType,
     title: picked.title, desc: picked.desc,
     spotData: spotData, chamMatchMap: chamMatchMap,
-    startedAt: 0, timeLeft: 22, reactGo: false, reactGoTs: 0, duelState: duelState, koCount: 0,
+    startedAt: 0, timeLeft: 22, duelState: duelState, koCount: 0,
     winnerIds: [], resultsMap: {}
   };
   hostGamePhase = 'event';
@@ -4404,16 +4814,6 @@ function hostStartMiniGame() {
       if (el) el.innerText = '남은 시간: ' + sec + '초';
       if (sec <= 0) { clearMiniTimers(); resolveMiniGame(); }
     }, 1000);
-  } else if (hostActiveEvent.gameType === 'reaction') {
-    extra.innerHTML = '<div id="ev-react-box" style="background:#e84118; color:#fff; font-size:28px; padding:14px; border-radius:16px; margin:8px 0;">🔴 빨간불</div>';
-    evReactTimer = setTimeout(function() {
-      if (!hostActiveEvent || hostActiveEvent.stage !== 'playing') return;
-      playSFX('buzzer');
-      hostActiveEvent.reactGo = true; hostActiveEvent.reactGoTs = Date.now();
-      const rb = document.getElementById('ev-react-box');
-      if (rb) { rb.style.background = '#2ed573'; rb.innerText = '🟢 초록불!'; }
-      syncStateToFirebase();
-    }, 2200 + Math.floor(Math.random() * 2400));
   }
 
   syncStateToFirebase();
@@ -4497,7 +4897,7 @@ function renderHostEventLiveCards() {
       const card = document.createElement('div');
       card.className = 'duel4-mini-card' + (isWin ? ' win-d' : (d.hp <= 0 ? ' ko-d' : ''));
       card.style.borderColor = isWin ? '#ffd32a' : h.teamColor;
-      const rTxt = (ev.stage === 'revealed' && ev.resultsMap[hIdx]) ? ev.resultsMap[hIdx] : (d.hp <= 0 ? '💫 탈락' : ('❤️ HP ' + d.hp + '/100'));
+      const rTxt = (ev.stage === 'revealed' && ev.resultsMap[hIdx]) ? ev.resultsMap[hIdx] : (d.hp <= 0 ? '💫 탈락' : ('❤️ 체력 ' + d.hp + '/100'));
       card.innerHTML = '<div style="font-size:19px; color:' + h.teamColor + ';">' + (isWin ? '👑 ' : '') + h.name + '</div><div style="font-size:15px; font-family:\'Nanum Gothic\',sans-serif; font-weight:800;">' + rTxt + '</div>';
       row.appendChild(card);
     });
@@ -4634,12 +5034,11 @@ function resolveMiniGame() {
     });
     winnerText = winNames.length > 0 ? ('🏆 단독 선택: ' + winNames.join(', ') + ' (+60G)') : '전원 선택 겹침 (+15G)';
   } else {
-    const asc = (ev.gameType === 'math_speed' || ev.gameType === 'reaction');
     const arr = activeHeroes.map(function(h) {
       const s = subs[h.idx];
-      return { idx: h.idx, val: s ? s.val : (asc ? 99999 : 0), label: s ? s.label : '미제출' };
+      return { idx: h.idx, val: s ? s.val : 0, label: s ? s.label : '미제출' };
     });
-    arr.sort(function(a, b){ return asc ? (a.val - b.val) : (b.val - a.val); });
+    arr.sort(function(a, b){ return b.val - a.val; });
     const prizes = [70, 55, 45, 35, 30, 25, 20, 15];
     arr.forEach(function(it, rank) {
       const g = prizes[rank] || 15;
@@ -4757,8 +5156,8 @@ function clearAllQuizzes() {
 </script>
 <!-- ==================== [히어로 배틀 6부작 중 5부 끝! 바로 아래 줄에 6부 코드를 이어 붙여넣으세요] ==================== -->
 <script>
-// ==================== 6부 스크립트(완결): 최종 연동 · 연습방 UI 복구 · 4인/8인 상태/이펙트 정리 안전장치 ====================
-(function finalizeHeroBattleV8() {
+// ==================== 6부 스크립트(완결): 최종 연동 · 연습방 UI 복구 · 4인/8인 상태/이펙트 메모리 정리 안전장치 ====================
+(function finalizeHeroBattleV9() {
   // 1. 모달 바깥 배경 클릭 시 닫기 보조
   ['qr-modal', 'sound-modal'].forEach(function(modalId) {
     const el = document.getElementById(modalId);
@@ -4801,7 +5200,7 @@ function clearAllQuizzes() {
     };
   }
 
-  // 4. 게임 종료 시 그을음·손 들기·부활·상태이상·코인 궤적 정리
+  // 4. 게임 종료 시 그을음·손 들기·부활·신규아이템·3D 이펙트 메모리 정리
   const origEndGame = window.endGameAndShowTeamHpResult;
   if (typeof origEndGame === 'function') {
     window.endGameAndShowTeamHpResult = function() {
@@ -4811,15 +5210,21 @@ function clearAllQuizzes() {
           h._raiseHandUntil = 0;
           h.selfReviveUsed = false;
           h.teamReviveUsed = false;
-          h.statuses = [];
+          h._newItemLabelsInRound = [];
         });
       }
-      if (Array.isArray(window.coinTrails3D) && typeof scene !== 'undefined' && scene) {
-        while (window.coinTrails3D.length > 0) {
-          const ct = window.coinTrails3D.pop();
-          if (ct && ct.mesh) scene.remove(ct.mesh);
+      ['coinTrails3D', 'breathBeams3D', 'meteorRocks3D', 'particles3D', 'lightningBolts', 'sparkleRings', 'shockwaveRings'].forEach(function(arrName) {
+        const arr = window[arrName];
+        if (Array.isArray(arr) && typeof scene !== 'undefined' && scene) {
+          while (arr.length > 0) {
+            const item = arr.pop();
+            if (item && item.mesh) {
+              scene.remove(item.mesh);
+              if (typeof disposeSceneTree === 'function') disposeSceneTree(item.mesh);
+            }
+          }
         }
-      }
+      });
       origEndGame();
     };
   }
